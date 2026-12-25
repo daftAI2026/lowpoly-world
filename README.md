@@ -10,7 +10,16 @@ An open collection of low-poly 3D assets by daftAI, with GLB models and editable
 
 daftAI 开源的低多边形 3D 资产库，提供 GLB 模型和可编辑的 Blender 源文件。
 
-[中文展厅](https://daftai2026-lowpoly-world.static.hf.space/zh/index.html) | [English gallery](https://daftai2026-lowpoly-world.static.hf.space/en/index.html) | [Dataset](https://huggingface.co/datasets/daftAI2026/lowpoly-world-assets) | [Hugging Face Space](https://huggingface.co/spaces/daftAI2026/lowpoly-world)
+[中文展厅](https://daftai2026-lowpoly-world.static.hf.space/zh/index.html) | [English gallery](https://daftai2026-lowpoly-world.static.hf.space/en/index.html) | [Dataset](https://huggingface.co/datasets/daftAI2026/lowpoly-world-assets) | [Hugging Face Space](https://huggingface.co/spaces/daftAI2026/lowpoly-world) | [Blender Skill](https://github.com/daftAI2026/lowpoly-world-blender)
+
+![Lowpoly World 18-model showcase grid](assets/showcase-grid.png)
+
+<details>
+<summary>Animated preview reel / 动态预览</summary>
+
+![Lowpoly World animated showcase reel](assets/showcase-reel.gif)
+
+</details>
 
 ## Browse and download / 浏览与下载
 

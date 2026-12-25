@@ -5,6 +5,7 @@ TanStack Start 1.169.3 + React 19 + Fumadocs 16 + i18next 26 + Vite+ 1.4 + TypeS
 
 <directory>
 web/ - 中英网站、资产浏览器、模型查看器与静态部署配置
+assets/ - README 公开展示拼图与动图（仅轻量展示图，不存放模型）
 .github/ - 网站 CI 与显式触发的静态 Space 同步
 </directory>
 
