@@ -22,12 +22,12 @@ Search by name or asset ID, browse categories, preview models in 3D, and downloa
 
 ## Modeling Agent Skill / 开源建模 Skill
 
-Want your AI agent to build crisp Lowpoly World-style 3D models in Blender (`bpy`) and verify BLEND ↔ GLB parity? Install the open-source [`lowpoly-world-blender`](skills/lowpoly-world-blender/README.md) skill ([中文说明](skills/lowpoly-world-blender/README.zh.md)):
+Want your AI agent to build crisp Lowpoly World-style 3D models in Blender (`bpy`) and verify BLEND ↔ GLB parity? Install the standalone open-source [`lowpoly-world-blender`](https://github.com/daftAI2026/lowpoly-world-blender) skill ([中文说明](https://github.com/daftAI2026/lowpoly-world-blender/blob/main/README.zh.md)):
 
-想让 AI Agent 在 Blender 里用 `bpy` 程序化造出同款干净低模并完成双端质检？安装开源 Skill [`lowpoly-world-blender`](skills/lowpoly-world-blender/README.zh.md)：
+想让 AI Agent 在 Blender 里用 `bpy` 程序化造出同款干净低模并完成双端质检？安装独立开源 Skill [`lowpoly-world-blender`](https://github.com/daftAI2026/lowpoly-world-blender/blob/main/README.zh.md)：
 
 ```bash
-npx skills add daftAI2026/lowpoly-world --skill lowpoly-world-blender
+npx skills add daftAI2026/lowpoly-world-blender
 ```
 
 ## Development / 本地开发

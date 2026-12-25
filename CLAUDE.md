@@ -5,7 +5,6 @@ TanStack Start 1.169.3 + React 19 + Fumadocs 16 + i18next 26 + Vite+ 1.4 + TypeS
 
 <directory>
 web/ - 中英网站、资产浏览器、模型查看器与静态部署配置
-skills/ - 面向开源社区的纯英文 Blender Lowpoly 建模与质检 Agent Skill（无 GEB 注释，配中文 README）
 .github/ - 网站 CI 与显式触发的静态 Space 同步
 </directory>
 

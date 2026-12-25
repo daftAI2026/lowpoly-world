@@ -5,9 +5,8 @@
 /.pipeline-private/
 *.ipynb
 *.py
-# 网站字体生成器与公开 Skill 校验脚本不属于私人模型流水线
+# 网站字体生成器不属于私人模型流水线
 !web/scripts/subset-han-font.py
-!skills/lowpoly-world-blender/scripts/blender_parity_audit.py
 .env
 .env.*
 !.env.example
