@@ -15,12 +15,12 @@ download-dialog.tsx: 复用目录仓库身份生成下载确认、固定版本�
 download-tasks.tsx: 独立订阅任务进度；取消与失败补传不引发资产库重绘。
 copy-button.tsx: 组合官方 Button 与真实 Clipboard 反馈，不重造按钮。
 
-asset-card.tsx: 组合 shadcn Card 展示正方形完整预览、同排名称与编号；原生链接适配静态路径。角落勾选内移；紫色下载勾选区别于预览当前项。
+asset-card.tsx: React.memo 组合 shadcn Card 展示正方形完整预览、同排名称与编号，首行高优加载；原生链接适配静态路径。角落勾选内移；紫色下载勾选区别于预览当前项。
 asset-metadata-panel.tsx: 按需读取元数据；五个折叠标题整行命中并保留官方键盘语义。
 asset-page.tsx: 组合模型文件入口、查看器与 metadata；返回链接指向当前语言 index.html。
 catalog-browser.tsx: 原生侧栏承载筛选，主区组合 URL 与官方 Resizable 分栏；打开预览后结果独立滚动。
-catalog-filters.tsx: 展示分类树与有值筛选项；整行命中、独立展开与分类选择；不提供固定许可与存储来源选择。
-catalog-grid.tsx: 真实滚动宿主的行虚拟化，支持网格、列表、密度与结果定位。
+catalog-filters.tsx: 展示分类树与预计算 facet 筛选项（含尺寸）；整行命中、独立展开与分类选择；不提供固定许可与存储来源选择。
+catalog-grid.tsx: 真实滚动宿主的行虚拟化，Set O(1) 勾选查找与外提 URL 参数，支持网格、列表、密度与结果定位。
 catalog-state.tsx: 共用双语加载、空目录和目录校验失败视图；只保留必要重试入口。
 docs-shell.tsx: 文档侧栏只放正文树；右上角提供返回模型页入口。
 asset-details.tsx: 共用模型、事实与 AssetFileActions；预览由外层固定文件位置。

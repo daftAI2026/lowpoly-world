@@ -80,6 +80,13 @@ describe('Controlled object taxonomy', () => {
     ['Clinical thermometer', '体温计', 'tools/healthcare'],
     ['Alpine chalet', '阿尔卑斯木屋', 'architecture/residential'],
     ['Community clinic', '社区诊所', 'architecture/public-commercial'],
+    ['Perforated metal facade panel', '金属穿孔幕板', 'architecture/components'],
+    ['Saltwater crocodile', '咸水鳄', 'nature/animals'],
+    ['Wave sandstone', '砂岩波浪岩', 'nature/rocks'],
+    ['Strawberry doughnut', '甜甜圈', 'food/bakery-meals'],
+    ['Car transporter', '汽车运输车', 'transport'],
+    ['Horizontal boring machine', '卧式镗床', 'industrial/machinery'],
+    ['Magnetic stirrer', '磁力搅拌器', 'industrial/lab'],
   ])('covers a named object family: %s', (name_en, name_zh, path) => {
     expect(classifyCategory({ category: 'Uncategorized', name_en, name_zh }))
       .toEqual({ path, reason: 'name' });

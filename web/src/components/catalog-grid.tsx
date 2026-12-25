@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AssetCard } from '@/components/asset-card';
 import { groupIntoRows } from '@/lib/catalog-view';
+import { parseWorkspace, serializeWorkspace } from '@/lib/workspace-state';
 import type { CatalogAsset } from '@/lib/catalog';
 import type { Locale } from '@/lib/locale';
 
@@ -62,6 +63,11 @@ export function CatalogGrid({
   const [scrollElement, setScrollElement] = useState<HTMLElement | null>(null);
   const columns = view === 'list' ? 1 : columnCountForWidth(containerWidth, density);
   const rows = useMemo(() => groupIntoRows(assets, columns), [assets, columns]);
+  const checkedSet = useMemo(() => new Set(checkedIds), [checkedIds]);
+  const backParam = useMemo(
+    () => serializeWorkspace(parseWorkspace(browsingSearch ?? '')),
+    [browsingSearch],
+  );
   const options = {
     count: rows.length,
     estimateSize: () => {
@@ -175,10 +181,11 @@ export function CatalogGrid({
                 locale={locale}
                 selected={asset.id === selectedId}
                 onSelect={onSelectAsset}
-                checked={checkedIds.includes(asset.id)}
+                checked={checkedSet.has(asset.id)}
                 onCheck={onCheck}
                 view={view}
-                browsingSearch={browsingSearch}
+                backParam={backParam}
+                eager={virtualRow.index === 0}
               />
             ))}
           </div>

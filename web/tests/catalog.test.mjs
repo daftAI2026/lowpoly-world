@@ -11,6 +11,7 @@ import { DATASET_REPO_ID, requireDatasetUrl, loadPublicCatalog } from '../src/li
 const baseUrl = 'https://huggingface.co/datasets/daftAI2026/lowpoly-world-assets/resolve/main/';
 const pointerUrl = new URL('catalog/v1/latest.json', baseUrl).href;
 const originalFetch = globalThis.fetch;
+const originalCaches = globalThis.caches;
 
 function requestUrl(input) {
   if (typeof input === 'string') return input;
@@ -84,6 +85,11 @@ function installFixture({
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
+  Object.defineProperty(globalThis, 'caches', {
+    value: originalCaches,
+    configurable: true,
+    writable: true,
+  });
 });
 
 describe('public catalog contract', () => {
@@ -258,5 +264,51 @@ describe('public catalog contract', () => {
 
     expect(await loadPublicCatalog()).toEqual(snapshot);
     expect(fixture.calls).toEqual([pointerUrl, fixture.indexUrl]);
+  });
+
+  it('reuses verified immutable snapshot bytes from Cache API and evicts stale snapshots', async () => {
+    const store = new Map();
+    const fakeCache = {
+      async match(url) {
+        return store.get(url)?.clone();
+      },
+      async put(url, response) {
+        store.set(url, response.clone());
+      },
+      async delete(reqOrUrl) {
+        const key = typeof reqOrUrl === 'string' ? reqOrUrl : reqOrUrl.url;
+        return store.delete(key);
+      },
+      async keys() {
+        return [...store.keys()].map((url) => ({ url }));
+      },
+    };
+    Object.defineProperty(globalThis, 'caches', {
+      value: { async open() { return fakeCache; } },
+      configurable: true,
+      writable: true,
+    });
+
+    const firstSnap = makeSnapshot({ assets: [makeAsset({ id: 'LPW-00001' })] });
+    const first = installFixture({ snapshot: firstSnap });
+    expect(await loadPublicCatalog()).toEqual(firstSnap);
+    expect(first.calls).toEqual([pointerUrl, first.indexUrl]);
+
+    // Second load with the same immutable hash skips fetching catalog.json
+    first.calls.length = 0;
+    expect(await loadPublicCatalog()).toEqual(firstSnap);
+    expect(first.calls).toEqual([pointerUrl]);
+
+    // Corrupted cache entry is discarded and refetched cleanly
+    store.set(first.indexUrl, new Response(Buffer.from('corrupted')));
+    first.calls.length = 0;
+    expect(await loadPublicCatalog()).toEqual(firstSnap);
+    expect(first.calls).toEqual([pointerUrl, first.indexUrl]);
+
+    // Newer snapshot evicts stale immutable entry
+    const secondSnap = makeSnapshot({ assets: [makeAsset({ id: 'LPW-00002' })] });
+    const second = installFixture({ snapshot: secondSnap });
+    expect(await loadPublicCatalog()).toEqual(secondSnap);
+    expect([...store.keys()]).toEqual([second.indexUrl]);
   });
 });

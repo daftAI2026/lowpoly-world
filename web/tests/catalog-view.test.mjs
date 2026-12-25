@@ -157,4 +157,26 @@ describe('catalog view algorithms', () => {
     expect(hasCatalogFilters(emptyFilters)).toBe(false);
     expect(hasCatalogFilters({ ...emptyFilters, triangleBand: 'under-5k' })).toBe(true);
   });
+
+  it('precomputes dimension facets and filters 2,000+ assets accurately', () => {
+    const large = Array.from({ length: 2000 }, (_, i) =>
+      asset(`LPW-${String(i + 1).padStart(5, '0')}`, {
+        name_en: i % 2 === 0 ? `Wooden Chair ${i}` : `Heavy Truck ${i}`,
+        name_zh: i % 2 === 0 ? `木椅 ${i}` : `卡车 ${i}`,
+        triangles: (i % 30) * 1000,
+        dimensions_m: i % 3 === 0 ? [0.5, 0.4, 0.3] : [2.4, 1.8, 1.2],
+        glb_url: `${baseUrl}assets/LPW-${String(i + 1).padStart(5, '0')}/model.glb`,
+      }),
+    );
+    const facets = buildCatalogFacets(large);
+    expect(facets.dimensions).toEqual({ under1m: 667, over1m: 1333 });
+    const filtered = filterAndSortAssets(
+      large,
+      { ...emptyFilters, query: '卡车', dimension: '1m-plus' },
+      'id-asc',
+      'zh',
+    );
+    expect(filtered.length).toBeGreaterThan(600);
+    expect(filtered[0].id).toBe('LPW-00002');
+  });
 });

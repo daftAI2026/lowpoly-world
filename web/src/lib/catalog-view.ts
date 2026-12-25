@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖已校验目录与 category-taxonomy 的统一分类。
- * [OUTPUT]: 导出类别树、筛选统计、浏览器搜索排序和虚拟行分组函数。
+ * [OUTPUT]: 导出类别树、含尺寸计数的一次遍历 facet、WeakMap 预索引搜索排序和虚拟行分组函数。
  * [POS]: 画廊纯视图算法边界；不请求数据，也不更改原始目录顺序。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -49,9 +49,62 @@ export type CatalogFacets = {
   formats: Record<CatalogFormat, number>;
   tags: Array<{ label: string; count: number }>;
   triangleBands: Record<TriangleBand, number>;
+  dimensions: { under1m: number; over1m: number };
 };
 
 const EMPTY_CATEGORY = 'uncategorized';
+const EN_COLLATOR = new Intl.Collator('en');
+const ZH_COLLATOR = new Intl.Collator('zh-CN');
+const ID_COLLATOR = new Intl.Collator(undefined, { numeric: true });
+const LPW_ID_NUMBER = /^LPW-(\d+)$/i;
+
+type IndexedAsset = {
+  categoryParts: readonly string[];
+  searchBlob: string;
+  tagSet: ReadonlySet<string>;
+  longestDimension: number | null;
+  numericId: number | null;
+};
+
+// ---- 按资产对象 WeakMap 缓存分类与检索索引，避免 2000+ 项逐键重算 ----
+const assetIndexCache = new WeakMap<CatalogAsset, IndexedAsset>();
+
+function getIndexedAsset(asset: CatalogAsset): IndexedAsset {
+  const cached = assetIndexCache.get(asset);
+  if (cached) return cached;
+  const classified = classifyCategory(asset);
+  const categoryParts = classified.path.split('/');
+  const searchBlob = normalizedSearchText(
+    [
+      asset.id,
+      asset.name_en,
+      asset.name_zh,
+      asset.category ?? '',
+      categorySearchText(asset),
+      ...asset.tags,
+    ].join(' '),
+  );
+  const longestDimension = asset.dimensions_m ? Math.max(...asset.dimensions_m) : null;
+  const idMatch = LPW_ID_NUMBER.exec(asset.id);
+  const indexed: IndexedAsset = {
+    categoryParts,
+    searchBlob,
+    tagSet: new Set(asset.tags),
+    longestDimension,
+    numericId: idMatch ? Number(idMatch[1]) : null,
+  };
+  assetIndexCache.set(asset, indexed);
+  return indexed;
+}
+
+function compareAssetIds(left: CatalogAsset, right: CatalogAsset): number {
+  const leftNum = getIndexedAsset(left).numericId;
+  const rightNum = getIndexedAsset(right).numericId;
+  if (leftNum !== null && rightNum !== null && leftNum !== rightNum) {
+    return leftNum - rightNum;
+  }
+  return ID_COLLATOR.compare(left.id, right.id);
+}
 
 /** 来源别名与稳定ID共用同一分类路径。 */
 export function categorySegments(category: string | null): string[] {
@@ -74,30 +127,35 @@ export function assetHasFormat(asset: CatalogAsset, format: CatalogFormat): bool
 }
 
 export function buildCategoryTree(assets: readonly CatalogAsset[]): CategoryNode[] {
-  type MutableNode = CategoryNode;
-  const roots: MutableNode[] = [];
+  type MutableNode = CategoryNode & { childMap: Map<string, MutableNode> };
+  const rootMap = new Map<string, MutableNode>();
 
   for (const asset of assets) {
-    let siblingNodes = roots;
+    let siblingMap = rootMap;
     let currentPath = '';
-    for (const label of classifyCategory(asset).path.split('/')) {
+    for (const label of getIndexedAsset(asset).categoryParts) {
       currentPath = currentPath ? `${currentPath}/${label}` : label;
-      let node = siblingNodes.find((candidate) => candidate.label === label);
+      let node = siblingMap.get(label);
       if (!node) {
-        node = { label, path: currentPath, count: 0, children: [] };
-        siblingNodes.push(node);
+        node = { label, path: currentPath, count: 0, children: [], childMap: new Map() };
+        siblingMap.set(label, node);
       }
       node.count += 1;
-      siblingNodes = node.children;
+      siblingMap = node.childMap;
     }
   }
 
-  const sortNodes = (nodes: MutableNode[]): MutableNode[] =>
-    nodes
-      .map((node) => ({ ...node, children: sortNodes(node.children) }))
+  const sortNodes = (map: Map<string, MutableNode>): CategoryNode[] =>
+    [...map.values()]
+      .map((node) => ({
+        label: node.label,
+        path: node.path,
+        count: node.count,
+        children: sortNodes(node.childMap),
+      }))
       .sort((left, right) => left.label.localeCompare(right.label));
 
-  return sortNodes(roots);
+  return sortNodes(rootMap);
 }
 
 export function buildCatalogFacets(assets: readonly CatalogAsset[]): CatalogFacets {
@@ -108,17 +166,22 @@ export function buildCatalogFacets(assets: readonly CatalogAsset[]): CatalogFace
     '25k-plus': 0,
   };
   const formats: CatalogFacets['formats'] = { glb: 0, blend: 0 };
+  const dimensions = { under1m: 0, over1m: 0 };
 
   for (const asset of assets) {
     for (const tag of asset.tags) {
       const label = tag.trim();
       if (label) tags.set(label, (tags.get(label) ?? 0) + 1);
     }
-    for (const format of ['glb', 'blend'] as const) {
-      if (assetHasFormat(asset, format)) formats[format] += 1;
-    }
+    if (asset.glb_url) formats.glb += 1;
+    if (asset.blend_url) formats.blend += 1;
     const band = triangleBandFor(asset.triangles);
     if (band) triangleBands[band] += 1;
+    const longest = getIndexedAsset(asset).longestDimension;
+    if (longest !== null) {
+      if (longest < 1) dimensions.under1m += 1;
+      else dimensions.over1m += 1;
+    }
   }
 
   return {
@@ -128,6 +191,7 @@ export function buildCatalogFacets(assets: readonly CatalogAsset[]): CatalogFace
       .map(([label, count]) => ({ label, count }))
       .sort((left, right) => left.label.localeCompare(right.label)),
     triangleBands,
+    dimensions,
   };
 }
 
@@ -135,11 +199,16 @@ function normalizedSearchText(value: string): string {
   return value.normalize('NFKC').toLowerCase();
 }
 
-function matchesCategory(asset: CatalogAsset, selectedPath: string | null): boolean {
-  if (!selectedPath) return true;
-  const selected = (normalizeCategoryPath(selectedPath) ?? selectedPath).split('/');
-  const actual = classifyCategory(asset).path.split('/');
-  return selected.every((segment, index) => actual[index] === segment);
+function matchesCategory(
+  actual: readonly string[],
+  selectedSegments: readonly string[] | null,
+): boolean {
+  if (!selectedSegments) return true;
+  if (actual.length < selectedSegments.length) return false;
+  for (let i = 0; i < selectedSegments.length; i += 1) {
+    if (actual[i] !== selectedSegments[i]) return false;
+  }
+  return true;
 }
 
 function displayName(asset: CatalogAsset, locale: Locale): string {
@@ -161,30 +230,22 @@ export function filterAndSortAssets(
   locale: Locale,
 ): CatalogAsset[] {
   const query = normalizedSearchText(filters.query.trim());
-  const selectedTags = new Set(filters.tags);
-  const selectedFormats = new Set(filters.formats);
+  const selectedCategorySegments = filters.categoryPath
+    ? (normalizeCategoryPath(filters.categoryPath) ?? filters.categoryPath).split('/')
+    : null;
+  const selectedTags = filters.tags;
+  const selectedFormats = filters.formats;
 
   const result = assets.filter((asset) => {
-    if (query) {
-      const searchTarget = normalizedSearchText(
-        [
-          asset.id,
-          asset.name_en,
-          asset.name_zh,
-          asset.category ?? '',
-          categorySearchText(asset),
-          ...asset.tags,
-        ].join(' '),
-      );
-      if (!searchTarget.includes(query)) return false;
+    const indexed = getIndexedAsset(asset);
+    if (query && !indexed.searchBlob.includes(query)) return false;
+    if (!matchesCategory(indexed.categoryParts, selectedCategorySegments)) return false;
+    for (let i = 0; i < selectedTags.length; i += 1) {
+      if (!indexed.tagSet.has(selectedTags[i])) return false;
     }
-    if (!matchesCategory(asset, filters.categoryPath)) return false;
-    if ([...selectedTags].some((tag) => !asset.tags.includes(tag))) return false;
-    if (
-      selectedFormats.size > 0 &&
-      ![...selectedFormats].some((format) => assetHasFormat(asset, format))
-    )
+    if (selectedFormats.length > 0 && !selectedFormats.some((format) => assetHasFormat(asset, format))) {
       return false;
+    }
     if (filters.triangleBand && triangleBandFor(asset.triangles) !== filters.triangleBand) {
       return false;
     }
@@ -192,37 +253,36 @@ export function filterAndSortAssets(
     if (filters.source && asset.source !== filters.source) return false;
     if (filters.withPreview && !asset.preview_url && !asset.glb_url) return false;
     if (filters.dimension) {
-      if (!asset.dimensions_m) return false;
-      const longest = Math.max(...asset.dimensions_m);
-      if (filters.dimension === 'under-1m' ? longest >= 1 : longest < 1) return false;
+      if (indexed.longestDimension === null) return false;
+      if (filters.dimension === 'under-1m' ? indexed.longestDimension >= 1 : indexed.longestDimension < 1) {
+        return false;
+      }
     }
     return true;
   });
 
-  result.sort((left, right) => {
-    if (sort === 'name-asc') {
-      const collatorLocale = locale === 'zh' ? 'zh-CN' : 'en';
-      return (
-        displayName(left, locale).localeCompare(displayName(right, locale), collatorLocale) ||
-        left.id.localeCompare(right.id, undefined, { numeric: true })
-      );
-    }
-    if (sort === 'triangles-asc') {
-      return (
-        compareNullableNumbers(left.triangles, right.triangles) ||
-        left.id.localeCompare(right.id, undefined, { numeric: true })
-      );
-    }
-    if (sort === 'triangles-desc') {
-      return (
+  if (sort === 'name-asc') {
+    const collator = locale === 'zh' ? ZH_COLLATOR : EN_COLLATOR;
+    result.sort(
+      (left, right) =>
+        collator.compare(displayName(left, locale), displayName(right, locale)) ||
+        compareAssetIds(left, right),
+    );
+  } else if (sort === 'triangles-asc') {
+    result.sort(
+      (left, right) =>
+        compareNullableNumbers(left.triangles, right.triangles) || compareAssetIds(left, right),
+    );
+  } else if (sort === 'triangles-desc') {
+    result.sort(
+      (left, right) =>
         (left.triangles === null || right.triangles === null
           ? compareNullableNumbers(left.triangles, right.triangles)
-          : right.triangles - left.triangles) ||
-        left.id.localeCompare(right.id, undefined, { numeric: true })
-      );
-    }
-    return left.id.localeCompare(right.id, undefined, { numeric: true });
-  });
+          : right.triangles - left.triangles) || compareAssetIds(left, right),
+    );
+  } else {
+    result.sort(compareAssetIds);
+  }
 
   return result;
 }

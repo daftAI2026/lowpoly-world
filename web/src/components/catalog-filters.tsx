@@ -7,7 +7,6 @@
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
-import type { CatalogAsset } from '@/lib/catalog';
 import { categoryLabel } from '@/lib/category-taxonomy.ts';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -23,7 +22,6 @@ import type {
 
 type CatalogFiltersProps = {
   facets: CatalogFacets;
-  assets: CatalogAsset[];
   onExtraChange: (next: Partial<CatalogFilters>) => void;
   hiddenGroups: string[];
   filters: CatalogFilters;
@@ -179,7 +177,6 @@ function FilterOption({
 
 export function CatalogFilters({
   facets,
-  assets,
   onExtraChange,
   hiddenGroups,
   filters,
@@ -315,31 +312,33 @@ export function CatalogFilters({
           </FacetGroup>
         )}
 
-        {assets.some((a) => a.dimensions_m) && !hiddenGroups.includes('dimension') && (
-          <FacetGroup
-            title={t('workspace.dimension')}
-            id="dimension-filter-heading"
-            defaultOpen={Boolean(filters.dimension)}
-          >
-            {(['under-1m', '1m-plus'] as const).map((value) => {
-              const count = assets.filter(
-                (a) => a.dimensions_m && Math.max(...a.dimensions_m) < 1 === (value === 'under-1m'),
-              ).length;
-              return (
-                count > 0 && (
-                  <FilterOption
-                    key={value}
-                    id={`dimension-${value}`}
-                    label={t(value === 'under-1m' ? 'workspace.under1m' : 'workspace.over1m')}
-                    count={count}
-                    checked={filters.dimension === value}
-                    onChange={(checked) => onExtraChange({ dimension: checked ? value : null })}
-                  />
-                )
-              );
-            })}
-          </FacetGroup>
-        )}
+        {facets.dimensions.under1m + facets.dimensions.over1m > 0 &&
+          !hiddenGroups.includes('dimension') && (
+            <FacetGroup
+              title={t('workspace.dimension')}
+              id="dimension-filter-heading"
+              defaultOpen={Boolean(filters.dimension)}
+            >
+              {(
+                [
+                  { value: 'under-1m' as const, count: facets.dimensions.under1m },
+                  { value: '1m-plus' as const, count: facets.dimensions.over1m },
+                ]
+              ).map(
+                ({ value, count }) =>
+                  count > 0 && (
+                    <FilterOption
+                      key={value}
+                      id={`dimension-${value}`}
+                      label={t(value === 'under-1m' ? 'workspace.under1m' : 'workspace.over1m')}
+                      count={count}
+                      checked={filters.dimension === value}
+                      onChange={(checked) => onExtraChange({ dimension: checked ? value : null })}
+                    />
+                  ),
+              )}
+            </FacetGroup>
+          )}
         {hasFilters && (
           <Button variant="ghost" className="clear-filters" type="button" onClick={onClear}>
             {t('home.clearFilters')}

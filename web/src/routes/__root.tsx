@@ -35,6 +35,8 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     ],
     links: [
+      { rel: 'preconnect', href: 'https://huggingface.co', crossOrigin: 'anonymous' },
+      { rel: 'dns-prefetch', href: 'https://huggingface.co' },
       { rel: 'stylesheet', href: appCss },
       { rel: 'license', href: resizableLicense, type: 'text/plain', title: 'react-resizable-panels MIT' },
       { rel: 'license', href: fumadocsLicense, type: 'text/plain', title: 'Fumadocs MIT' },

@@ -7,7 +7,7 @@
 import { GalleryShell } from './gallery-shell';
 import { usePanelRef } from 'react-resizable-panels';
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from './ui/resizable';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CatalogFilters as CatalogFiltersPanel } from './catalog-filters';
 import { CatalogGrid } from './catalog-grid';
@@ -61,15 +61,28 @@ export function CatalogBrowser({ catalog, locale }: { catalog: Catalog; locale: 
   const workspaceRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const facets = useMemo(() => buildCatalogFacets(catalog.assets), [catalog.assets]);
+  const assetById = useMemo(
+    () => new Map(catalog.assets.map((asset) => [asset.id, asset])),
+    [catalog.assets],
+  );
   const visibleAssets = useMemo(
     () => filterAndSortAssets(catalog.assets, s.filters, s.sort, locale),
     [catalog.assets, s.filters, s.sort, locale],
   );
-  const selected = catalog.assets.find((a) => a.id === s.asset);
-  const selectedIds = new Set(s.selected);
-  const checked = catalog.assets.filter((a) => selectedIds.has(a.id));
-  const selectedVisible = visibleAssets.filter((asset) => selectedIds.has(asset.id)).length;
-  const neighbors = previewNeighbors(visibleAssets, s.asset);
+  const selected = s.asset ? assetById.get(s.asset) : undefined;
+  const selectedIds = useMemo(() => new Set(s.selected), [s.selected]);
+  const checked = useMemo(
+    () => catalog.assets.filter((a) => selectedIds.has(a.id)),
+    [catalog.assets, selectedIds],
+  );
+  const selectedVisible = useMemo(
+    () => visibleAssets.reduce((count, asset) => count + (selectedIds.has(asset.id) ? 1 : 0), 0),
+    [visibleAssets, selectedIds],
+  );
+  const neighbors = useMemo(() => previewNeighbors(visibleAssets, s.asset), [visibleAssets, s.asset]);
+  const browsingSearch = useMemo(() => serializeWorkspace(s), [s]);
+  const selectedRef = useRef(s.selected);
+  selectedRef.current = s.selected;
   const compact = size.width < 1000;
   const bottom = s.dock === 'bottom' || compact;
   const maximum = Math.max(320, Math.min(600, size.width - 280));
@@ -80,11 +93,18 @@ export function CatalogBrowser({ catalog, locale }: { catalog: Catalog; locale: 
   const left = s.dock === 'left' && !bottom;
   const expanded = Boolean(selected && s.expanded);
   const filter = (next: Partial<CatalogFilters>) => update({ filters: { ...s.filters, ...next } });
-  const clear = () => update({ filters: { ...emptyFilters } });
-  const inspect = (id: string) => {
-    setLastPreview(id);
-    update({ asset: id });
-  };
+  const clear = useCallback(() => update({ filters: { ...emptyFilters } }), [update]);
+  const inspect = useCallback(
+    (id: string) => {
+      setLastPreview(id);
+      update({ asset: id });
+    },
+    [update],
+  );
+  const handleCheck = useCallback(
+    (id: string, enabled: boolean) => update({ selected: toggle(selectedRef.current, id, enabled) }),
+    [update],
+  );
   const findAsset = (id: string) => {
     setFind({ id, request: Date.now() });
   };
@@ -159,7 +179,6 @@ export function CatalogBrowser({ catalog, locale }: { catalog: Catalog; locale: 
     <>
       <CatalogFiltersPanel
         facets={facets}
-        assets={catalog.assets}
         filters={s.filters}
         onExtraChange={filter}
         hiddenGroups={hiddenGroups}
@@ -269,10 +288,10 @@ export function CatalogBrowser({ catalog, locale }: { catalog: Catalog; locale: 
                   selectedId={s.asset}
                   onSelectAsset={inspect}
                   checkedIds={s.selected}
-                  onCheck={(id, enabled) => update({ selected: toggle(s.selected, id, enabled) })}
+                  onCheck={handleCheck}
                   view={s.view}
                   density={s.density}
-                  browsingSearch={serializeWorkspace(s)}
+                  browsingSearch={browsingSearch}
                   find={find}
                   scrollScope={selected ? 'panel' : 'page'}
                 />

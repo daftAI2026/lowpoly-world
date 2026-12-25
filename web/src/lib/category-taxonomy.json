@@ -139,8 +139,21 @@
       "zh": "宗教与历史建筑",
       "en": "Religious and historic",
       "aliases": ["建筑/宗教与历史"],
-      "terms": [],
-      "phrases": []
+      "terms": ["陵墓", "凯旋门", "纪念柱", "纪念塔", "纪念墙", "石棺", "青铜鼎", "纪念碑", "祭坛", "古墓", "mausoleum", "cenotaph", "obelisk", "triumphal"],
+      "phrases": ["triumphal arch", "memorial column", "memorial tower"]
+    },
+    {
+      "id": "architecture/components",
+      "zh": "建筑构件",
+      "en": "Building components",
+      "aliases": ["建筑/建筑构件"],
+      "terms": [
+        "幕墙", "墙板", "墙段", "外墙", "拱顶", "过梁", "券顶石", "扶壁", "壁柱", "附墙柱", "男像柱", "女像柱",
+        "坡道", "坡桥", "螺旋梯", "楼梯", "扶梯", "人行道", "升降平台", "烟囱", "排水斗", "通风旋转球", "检修口",
+        "幕门", "车库门", "防洪门", "花饰大门", "栏杆", "护栏", "雨棚", "采光顶", "天窗",
+        "facade", "cladding", "rainscreen", "lintel", "buttress", "pilaster", "escalator", "staircase", "balustrade", "chimney"
+      ],
+      "phrases": ["spiral staircase", "curtain wall", "garage door", "flood gate", "net vault", "楼梯升降椅", "升降椅"]
     },
     {
       "id": "architecture/roof-parts",
@@ -201,10 +214,13 @@
       "en": "Vehicles",
       "aliases": ["交通", "vehicles"],
       "terms": [
-        "bicycle", "motorcycle", "truck", "car", "bus", "airplane", "helicopter", "boat", "汽车", "卡车", "自行车", "摩托车",
-        "飞机", "轮船"
+        "bicycle", "motorcycle", "truck", "car", "bus", "airplane", "helicopter", "boat", "locomotive", "train", "tram",
+        "glider", "airship", "submarine", "yacht", "sailboat", "forklift", "trailer", "semitrailer", "tanker", "sweeper",
+        "汽车", "卡车", "自行车", "摩托车", "飞机", "轮船", "货车", "拖车", "挂车", "牵引车", "清扫车", "搅拌车", "罐车",
+        "垃圾车", "翻斗车", "搬运车", "作业车", "推车", "叉车", "机车", "列车", "地铁", "滑翔机", "飞艇", "帆船", "游艇", "潜艇",
+        "运输车", "自卸车"
       ],
-      "phrases": []
+      "phrases": ["car transporter", "dump truck", "concrete mixer", "road tanker", "refrigerated truck"]
     },
     {
       "id": "nature",
@@ -216,19 +232,103 @@
     },
     {
       "id": "nature/plants",
-      "zh": "植物",
-      "en": "Plants",
+      "zh": "植物与菌类",
+      "en": "Plants and fungi",
       "aliases": ["Environment/Plants", "自然/植物"],
-      "terms": ["pine", "fern", "植物"],
+      "terms": [
+        "pine", "fern", "bamboo", "cactus", "orchid", "lotus", "lily", "tulip", "peony", "sunflower", "daisy", "lithops",
+        "mushroom", "fungus", "lingzhi", "moss", "palm", "maple", "willow", "cypress", "bonsai",
+        "植物", "牡丹", "郁金香", "百合", "水仙", "向日葵", "雏菊", "马蹄莲", "红掌", "黑松", "松树", "柏树", "冷杉", "水杉",
+        "枫树", "柳树", "竹子", "棕榈", "仙人掌", "生石花", "蜘蛛抱蛋", "灵芝", "蘑菇", "香菇", "木耳", "蕨类", "苔藓", "兰花", "荷花", "梅花"
+      ],
       "phrases": []
     },
     {
+      "id": "nature/animals",
+      "zh": "动物与生物",
+      "en": "Animals and wildlife",
+      "aliases": ["自然/动物"],
+      "terms": [
+        "crocodile", "alligator", "turtle", "tortoise", "scorpion", "spider", "tarantula", "lobster", "crab", "beetle",
+        "mantis", "ladybug", "flamingo", "swan", "crow", "raven", "meerkat", "platypus", "pangolin", "beaver", "ray", "shark",
+        "狐獴", "鸭嘴兽", "穿山甲", "栗鼠", "海狸", "天鹅", "火烈鸟", "乌鸦", "渡鸦", "雨燕", "咸水鳄", "短吻鳄", "鳄鱼",
+        "棱皮龟", "海龟", "乌龟", "电鳐", "鲨鱼", "鲸鱼", "海豚", "蜘蛛蟹", "螃蟹", "龙虾", "捕鸟蛛", "蜘蛛", "蝎子",
+        "独角仙", "大兜虫", "瓢虫", "天牛", "象鼻虫", "螳螂", "竹节虫", "蝴蝶", "蜻蜓", "蚂蚁", "蜜蜂", "企鹅", "猫头鹰", "鹦鹉", "海鸥"
+      ],
+      "phrases": ["spider crab", "saltwater crocodile"]
+    },
+    {
       "id": "nature/rocks",
-      "zh": "岩石",
-      "en": "Rocks",
+      "zh": "岩石与地貌",
+      "en": "Rocks and terrain",
       "aliases": ["Environment/Rocks", "自然/岩石"],
-      "terms": ["rock", "boulder", "cairn", "岩石", "石堆"],
+      "terms": [
+        "rock", "boulder", "cairn", "sandstone", "iceberg", "glacier", "dune", "yardang", "cavern", "volcano", "cliff", "reef",
+        "岩石", "石堆", "沙丘", "雅丹", "盐壳", "泥地", "碎石坡", "石海", "砂岩", "波浪岩", "冰山", "冰川", "熔岩", "溶洞", "钟乳石", "峭壁", "礁石", "蚁丘"
+      ],
+      "phrases": ["lava tube", "wave sandstone"]
+    },
+    {
+      "id": "food",
+      "zh": "食品与食材",
+      "en": "Food and produce",
+      "aliases": ["食品", "food"],
+      "terms": ["food", "食品"],
       "phrases": []
+    },
+    {
+      "id": "food/produce",
+      "zh": "果蔬与农产",
+      "en": "Produce",
+      "aliases": ["食品/果蔬"],
+      "terms": [
+        "apple", "orange", "pear", "peach", "grape", "banana", "lemon", "melon", "carrot", "radish", "potato", "onion", "garlic", "tomato", "corn",
+        "萝卜", "红菜头", "芜菁", "防风根", "土豆", "红薯", "芋头", "莲藕", "苹果", "橙子", "橘子", "香蕉", "葡萄", "西瓜", "草莓", "樱桃", "菠萝", "柠檬",
+        "辣椒", "茄子", "黄瓜", "南瓜", "玉米", "松子", "核桃", "杏仁", "板栗", "花生"
+      ],
+      "phrases": ["pine nut", "sweet potato"]
+    },
+    {
+      "id": "food/bakery-meals",
+      "zh": "烘焙与餐食",
+      "en": "Bakery and meals",
+      "aliases": ["食品/烘焙与餐食"],
+      "terms": [
+        "cupcake", "muffin", "macaron", "cookie", "waffle", "crepe", "pancake", "bagel", "doughnut", "donut", "croissant", "bread", "pizza", "pasta", "sushi", "burger",
+        "蛋糕", "玛芬", "马卡龙", "曲奇", "华夫饼", "鸡蛋仔", "可丽饼", "煎饼", "贝果", "甜甜圈", "宽面", "意面", "拉面", "面包", "吐司", "可颂", "披萨", "汉堡", "三明治", "寿司", "饺子", "奶酪", "冰淇淋"
+      ],
+      "phrases": ["strawberry doughnut"]
+    },
+    {
+      "id": "industrial",
+      "zh": "工业与实验设备",
+      "en": "Industrial and lab",
+      "aliases": ["工业", "industrial"],
+      "terms": ["industrial", "工业"],
+      "phrases": []
+    },
+    {
+      "id": "industrial/machinery",
+      "zh": "工业机械",
+      "en": "Industrial machinery",
+      "aliases": ["工业/机械"],
+      "terms": [
+        "lathe", "milling", "boring", "hoist", "crane", "mixer", "dryer", "screen", "filter", "crusher", "conveyor", "compressor", "generator", "boiler",
+        "加工中心", "电动葫芦", "起重机", "混合机", "滚筒筛", "振动筛", "压滤机", "干燥机",
+        "破碎机", "输送机", "反应釜", "压缩机", "发电机", "变压器", "锅炉", "折弯机", "剪板机"
+      ],
+      "phrases": ["filter press", "electric hoist", "vibrating screen", "镗床", "铣床", "钻床", "车床", "磨床", "刨床", "冲床"]
+    },
+    {
+      "id": "industrial/lab",
+      "zh": "实验与检测仪器",
+      "en": "Lab instruments",
+      "aliases": ["工业/实验仪器"],
+      "terms": [
+        "centrifuge", "stirrer", "shaker", "microscope", "incubator", "oscilloscope", "spectrophotometer", "autoclave",
+        "离心机", "搅拌器", "培养箱", "显微镜", "光度计", "色谱仪", "示波器", "灭菌锅", "旋涡混合器"
+      ],
+      "phrases": ["magnetic stirrer", "vortex mixer", "摇床"]
     },
     {
       "id": "household/cleaning",

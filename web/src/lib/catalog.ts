@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 读取项目 Dataset 的 V2 指针与快照；仅兼容同仓改名前的已知旧地址。
- * [OUTPUT]: 导出资产元数据、规范化的本项目 URL 和带 SHA256 校验的目录读取函数。
+ * [OUTPUT]: 导出资产元数据、规范化的本项目 URL、不可变快照 Cache API 复用与带 SHA256 校验的目录读取函数。
  * [POS]: web 的唯一资产数据边界；不加载模型文件，不访问 Space 写接口。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -13,6 +13,7 @@ const LEGACY_DATASET_PATH_PREFIX = '/datasets/daftAI2026/3d-assets/resolve/main/
 const POINTER_URL = new URL('catalog/v1/latest.json', DATASET_BASE_URL).href;
 const INDEX_PATH_PATTERN = /^catalog\/v1\/releases\/[a-f0-9]{20}\/catalog\.json$/;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
+const CATALOG_CACHE_NAME = 'lpw-catalog-v1';
 
 export type CatalogAsset = {
   id: string;
@@ -238,6 +239,58 @@ async function readJson(response: Response, label: string): Promise<unknown> {
   }
 }
 
+async function readImmutableSnapshotBytes(
+  indexUrl: string,
+  expectedSha256: string,
+  signal?: AbortSignal,
+): Promise<ArrayBuffer> {
+  // ---- 按不可变快照地址与 SHA256 复用浏览器缓存，避免重复下载多 MB 目录 ----
+  const cacheStorage = typeof globalThis.caches !== 'undefined' ? globalThis.caches : null;
+  if (cacheStorage) {
+    try {
+      const cache = await cacheStorage.open(CATALOG_CACHE_NAME);
+      const cached = await cache.match(indexUrl);
+      if (cached) {
+        const bytes = await cached.arrayBuffer();
+        if ((await sha256Hex(bytes)) === expectedSha256) {
+          return bytes;
+        }
+        await cache.delete(indexUrl);
+      }
+    } catch {
+      // 忽略受限上下文（如沙盒 iframe 或隐私模式）中的 Cache API 不可用。
+    }
+  }
+
+  const indexResponse = await fetch(indexUrl, { signal });
+  if (!indexResponse.ok) {
+    throw new Error(`Catalog snapshot request failed (${indexResponse.status}).`);
+  }
+
+  const bytes = await indexResponse.arrayBuffer();
+  if ((await sha256Hex(bytes)) !== expectedSha256) {
+    throw new Error('Catalog snapshot SHA256 does not match its pointer.');
+  }
+
+  if (cacheStorage) {
+    try {
+      const cache = await cacheStorage.open(CATALOG_CACHE_NAME);
+      const keys = await cache.keys();
+      await Promise.all(keys.filter((req) => req.url !== indexUrl).map((req) => cache.delete(req)));
+      await cache.put(
+        indexUrl,
+        new Response(bytes.slice(0), {
+          headers: { 'content-type': 'application/json; charset=utf-8' },
+        }),
+      );
+    } catch {
+      // 写入缓存失败不阻断目录读取。
+    }
+  }
+
+  return bytes;
+}
+
 /** 缺少 latest 指针表示尚无可展示目录；其他失败都保留为错误态。 */
 export async function loadPublicCatalog(signal?: AbortSignal): Promise<Catalog | null> {
   const pointerResponse = await fetch(POINTER_URL, {
@@ -251,15 +304,7 @@ export async function loadPublicCatalog(signal?: AbortSignal): Promise<Catalog |
 
   const pointer = parsePointer(await readJson(pointerResponse, 'Catalog pointer'));
   const indexUrl = new URL(pointer.index_path, DATASET_BASE_URL).href;
-  const indexResponse = await fetch(indexUrl, { signal });
-  if (!indexResponse.ok) {
-    throw new Error(`Catalog snapshot request failed (${indexResponse.status}).`);
-  }
-
-  const bytes = await indexResponse.arrayBuffer();
-  if ((await sha256Hex(bytes)) !== pointer.index_sha256) {
-    throw new Error('Catalog snapshot SHA256 does not match its pointer.');
-  }
+  const bytes = await readImmutableSnapshotBytes(indexUrl, pointer.index_sha256, signal);
 
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   let snapshot: unknown;

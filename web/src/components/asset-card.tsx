@@ -11,12 +11,12 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from './ui/
 import type { CatalogAsset } from '@/lib/catalog';
 import { getAssetDisplayName, localizedPath, type Locale } from '@/lib/locale';
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { toStaticHref } from '@/lib/static-href';
 import { parseWorkspace, serializeWorkspace } from '@/lib/workspace-state';
 import { shouldOpenPreview } from '@/lib/catalog-selection';
 
-export function AssetCard({
+export const AssetCard = memo(function AssetCard({
   asset,
   locale,
   selected = false,
@@ -25,6 +25,8 @@ export function AssetCard({
   onCheck,
   view = 'grid',
   browsingSearch = '',
+  backParam,
+  eager = false,
 }: {
   asset: CatalogAsset;
   locale: Locale;
@@ -34,12 +36,14 @@ export function AssetCard({
   onCheck?: (id: string, checked: boolean) => void;
   view?: 'grid' | 'list';
   browsingSearch?: string;
+  backParam?: string;
+  eager?: boolean;
 }) {
   const { t } = useTranslation();
   const [previewFailed, setPreviewFailed] = useState(false);
   const assetName = getAssetDisplayName(asset, locale);
   const formats = [asset.glb_url ? 'GLB' : null, asset.blend_url ? 'BLEND' : null].filter(Boolean);
-  const back = serializeWorkspace(parseWorkspace(browsingSearch));
+  const back = backParam ?? serializeWorkspace(parseWorkspace(browsingSearch));
   const href = `${localizedPath('/asset/', locale)}?id=${encodeURIComponent(asset.id)}${back ? `&catalog=${encodeURIComponent(back)}` : ''}`;
 
   return (
@@ -87,7 +91,8 @@ export function AssetCard({
                 <img
                   src={asset.preview_url}
                   alt=""
-                  loading="lazy"
+                  loading={eager ? 'eager' : 'lazy'}
+                  fetchPriority={eager ? 'high' : 'low'}
                   decoding="async"
                   onError={() => setPreviewFailed(true)}
                 />
@@ -118,4 +123,4 @@ export function AssetCard({
       </Card>
     </article>
   );
-}
+});
