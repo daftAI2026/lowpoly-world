@@ -3,8 +3,8 @@
 
 ## 成员清单
 
-category-taxonomy.json: 公开分类词表，稳定ID、双语标签与复合物体词；覆盖家具、家居、建筑构件、自然动植物与地貌、食品、交通与工业实验设备。
-category-taxonomy.ts: 按来源别名和明确名称归类，共用分类路径、显示和筛选语义。
+category-taxonomy.json: 公开分类词表，稳定ID、双语标签与复合物体词；全量覆盖 2,000 件基线家具、家居、建筑构件、自然动植物与地貌、食品、交通与工业实验设备。
+category-taxonomy.ts: 按来源别名和明确名称归类，支持更长复合短语优先（消除子串歧义），共用分类路径、显示和筛选语义。
 
 workspace-state.ts: 浏览状态白名单与规范 URL；预览和下载选择独立。
 use-workspace.ts: TanStack URL 是浏览状态唯一来源，保留历史和滚动。

@@ -105,6 +105,14 @@ describe('Controlled object taxonomy', () => {
     ['Tree house', '树上木屋', 'architecture/residential'],
     ['Swallowtail roof house', '闽南燕尾脊宅', 'architecture/residential'],
     ['C shaped sofa table', 'C形沙发边桌', 'furniture/tables'],
+    ['Chimney hotpot', '铜烟囱火锅', 'household/cookware'],
+    ['Takoyaki', '章鱼烧', 'food/bakery-meals'],
+    ['Amethyst Cathedral', '紫水晶洞', 'nature/rocks'],
+    ['School Bus', '校车', 'transport'],
+    ['汽车起重机', '汽车起重机', 'industrial/machinery'],
+    ['工业吸尘器', '工业吸尘器', 'industrial/machinery'],
+    ['猴面包树', '猴面包树', 'nature/plants'],
+    ['Rose window', '玫瑰花窗', 'architecture/components'],
   ])('uses the compound object rather than its modifier: %s', (name_en, name_zh, path) => {
     expect(classifyCategory({ category: null, name_en, name_zh }).path).toBe(path);
   });

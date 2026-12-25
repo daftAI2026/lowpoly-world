@@ -38,7 +38,10 @@ function termMatcher(term: string): (name: string) => boolean {
 const rules = taxonomy.categories.map((category) => ({
   id: category.id,
   terms: category.terms.map(termMatcher),
-  phrases: category.phrases.map(termMatcher),
+  phrases: category.phrases.map((phrase) => ({
+    text: normalize(phrase),
+    matches: termMatcher(phrase),
+  })),
 }));
 
 function commonCategory(paths: string[]): string | null {
@@ -62,9 +65,18 @@ export function classifyCategory(asset: ClassifiedAsset): {
   if (supplied && supplied !== 'uncategorized' && supplied.includes('/'))
     return { path: supplied, reason: 'source' };
   const name = normalize(`${asset.name_en} ${asset.name_zh}`);
-  const phraseMatches = rules
-    .filter((c) => c.phrases.some((matches) => matches(name)))
-    .map((c) => c.id);
+  const hitPhrases = rules.flatMap((c) =>
+    c.phrases.filter((p) => p.matches(name)).map((p) => ({ id: c.id, text: p.text })),
+  );
+  // 若较短短语被更具体的复合短语完整包含（如 章鱼烧 ⊂ 章鱼烧模盘），仅保留更具体短语
+  const specificPhrases = hitPhrases.filter(
+    (hit) =>
+      !hitPhrases.some(
+        (other) =>
+          other.text.length > hit.text.length && other.text.includes(hit.text),
+      ),
+  );
+  const phraseMatches = [...new Set(specificPhrases.map((h) => h.id))];
   const matches = phraseMatches.length
     ? phraseMatches
     : rules.filter((c) => c.terms.some((matches) => matches(name))).map((c) => c.id);

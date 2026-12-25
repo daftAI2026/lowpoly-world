@@ -21,7 +21,7 @@
       "en": "Seating",
       "aliases": ["Furniture/Seating", "家具/座椅"],
       "terms": ["chair", "armchair", "sofa", "couch", "stool", "bench", "footstool", "椅", "沙发", "凳"],
-      "phrases": []
+      "phrases": ["树桩凳", "教堂椅", "tree stump stool", "church pew"]
     },
     {
       "id": "furniture/tables",
@@ -36,8 +36,11 @@
       "zh": "收纳家具",
       "en": "Storage furniture",
       "aliases": ["家具/收纳"],
-      "terms": ["cabinet", "cupboard", "wardrobe", "bookshelf", "shelf", "bookcase", "sideboard", "shelving", "柜", "书架", "置物架"],
-      "phrases": ["shoe rack", "hat rack", "shoe cabinet", "衣帽架"]
+      "terms": [
+        "cabinet", "cupboard", "wardrobe", "bookshelf", "shelf", "bookcase", "sideboard", "shelving", "柜",
+        "书架", "置物架"
+      ],
+      "phrases": ["shoe rack", "hat rack", "shoe cabinet", "衣帽架", "树形书架", "tree bookcase"]
     },
     {
       "id": "furniture/beds",
@@ -61,7 +64,7 @@
       "en": "Lighting",
       "aliases": ["家居/灯具"],
       "terms": ["lamp", "lantern", "chandelier", "台灯", "吊灯", "壁灯", "落地灯"],
-      "phrases": ["table lamp", "desk lamp", "floor lamp"]
+      "phrases": ["table lamp", "desk lamp", "floor lamp", "蘑菇台灯", "mushroom lamp"]
     },
     {
       "id": "household/kitchen",
@@ -69,15 +72,21 @@
       "en": "Kitchenware",
       "aliases": ["家居/厨房"],
       "terms": [
-        "sink", "steamer", "colander", "grater", "厨房", "水槽", "蒸锅", "cooker", "multicooker", "fryer", "oven", "toaster",
-        "rotisserie", "grill", "kettle", "airpot", "cezve", "blender", "tongs", "ladle", "skimmer", "spoon", "scoop",
-        "nutcracker", "电饭煲", "料理棒", "咖啡", "漏勺", "饭勺", "开瓶器", "开盖器"
+        "sink", "steamer", "colander", "grater", "厨房", "水槽", "蒸锅", "cooker", "multicooker", "fryer", "oven",
+        "toaster", "rotisserie", "grill", "kettle", "airpot", "cezve", "blender", "tongs", "ladle", "skimmer",
+        "spoon", "scoop", "nutcracker", "电饭煲", "料理棒", "咖啡", "漏勺", "饭勺", "开瓶器", "开盖器", "榨汁机", "压汁器", "研钵",
+        "石磨", "豆浆机", "绞肉机", "灌装器", "饭团模具", "月饼压模", "裱花袋", "面粉筛", "擀面杖", "压轮", "烘焙圈", "蛋糕模", "吐司模", "蒸笼",
+        "烤面包机", "吐司机", "juicer", "mortar", "pestle", "grinder", "sifter", "rolling pin", "piping bag"
       ],
       "phrases": [
-        "chocolate fountain", "noodle basket", "gnocchi board", "sandwich press", "electric baking pan", "water urn",
-        "coffee pot", "coffee maker", "coffee machine", "vietnamese phin", "egg beater", "cake stand", "bottle opener",
-        "can opener", "seafood cracker", "salad servers", "cake server", "carving fork", "rice paddle", "honey dipper",
-        "melon baller", "slow cooker"
+        "chocolate fountain", "noodle basket", "gnocchi board", "sandwich press", "electric baking pan",
+        "water urn", "coffee pot", "coffee maker", "coffee machine", "vietnamese phin", "egg beater",
+        "cake stand", "bottle opener", "can opener", "seafood cracker", "salad servers", "cake server",
+        "carving fork", "rice paddle", "honey dipper", "melon baller", "slow cooker", "竹蒸笼", "双槽烤面包机",
+        "传送带吐司机", "花环蛋糕模", "可脱底蛋糕模", "长方吐司模", "意面夹", "意面捞勺", "冰淇淋勺", "bamboo steamer", "two slot toaster",
+        "conveyor toaster", "bundt pan", "springform pan", "pullman loaf pan", "pasta tongs", "pasta spoon",
+        "ice cream scoop", "citrus press", "meat grinder", "sausage stuffer", "onigiri mold",
+        "mooncake press", "pastry roller", "cake ring"
       ]
     },
     {
@@ -87,17 +96,27 @@
       "aliases": ["家居/烹饪器具"],
       "terms": [
         "frying pan", "wok", "griddle", "saucepan", "skillet", "cookware", "平底锅", "炒锅", "煎锅", "hotpot", "pan",
-        "dolsot", "fondue", "石锅", "火锅", "炖锅", "松饼锅", "模盘"
+        "dolsot", "fondue", "石锅", "火锅", "炖锅", "松饼锅", "模盘", "火锅炉"
       ],
-      "phrases": ["waffle iron"]
+      "phrases": [
+        "waffle iron", "铜烟囱火锅", "松饼锅", "奶酪火锅炉", "chimney hotpot", "pancake pan", "fondue set", "章鱼烧模盘",
+        "takoyaki pan"
+      ]
     },
     {
       "id": "household/tableware",
       "zh": "餐饮器皿",
       "en": "Tableware",
       "aliases": ["家居/餐饮器皿"],
-      "terms": ["bowl", "plate", "mug", "cup", "goblet", "tumbler", "teapot", "碗", "餐盘", "茶杯", "茶壶"],
-      "phrases": ["wine glass"]
+      "terms": [
+        "bowl", "plate", "mug", "cup", "goblet", "tumbler", "teapot", "碗", "餐盘", "茶杯", "茶壶", "茶滤", "公道杯",
+        "茶宠", "茶盘", "汤盅", "汤盆", "便当盒", "饭盒", "果盘", "蜂蜜罐", "水瓶", "tureen", "bento", "tiffin", "pitcher",
+        "infuser", "platter"
+      ],
+      "phrases": [
+        "wine glass", "tea infuser", "tea tray", "bento box", "tiffin carrier", "honey pot", "squeeze bottle",
+        "lazy susan"
+      ]
     },
     {
       "id": "household/decor",
@@ -113,8 +132,8 @@
       "en": "Architecture",
       "aliases": ["建筑", "architecture", "buildings"],
       "terms": [
-        "building", "pavilion", "church", "cathedral", "mosque", "temple", "pagoda", "bridge", "archway", "建筑", "亭",
-        "教堂", "寺庙", "牌坊"
+        "building", "pavilion", "church", "cathedral", "mosque", "temple", "pagoda", "bridge", "archway",
+        "建筑", "亭", "教堂", "寺庙", "牌坊"
       ],
       "phrases": []
     },
@@ -124,14 +143,16 @@
       "en": "Public and commercial",
       "aliases": ["建筑/公共与商业"],
       "terms": [
-        "school", "kindergarten", "library", "courthouse", "hospital", "clinic", "museum", "planetarium", "学校", "教学楼",
-        "幼儿园", "图书馆", "阅览馆", "市政厅", "消防站", "警察局", "急救站", "医院", "诊所", "邮局", "交易大厅", "活动中心", "文化馆", "博物馆", "美术馆", "天文馆",
-        "科学中心"
+        "school", "kindergarten", "library", "courthouse", "hospital", "clinic", "museum", "planetarium",
+        "学校", "教学楼", "幼儿园", "图书馆", "阅览馆", "市政厅", "消防站", "警察局", "急救站", "医院", "诊所", "邮局", "交易大厅", "活动中心", "文化馆",
+        "博物馆", "美术馆", "天文馆", "科学中心"
       ],
       "phrases": [
         "reading hall", "town hall", "fire station", "police station", "ambulance station", "post office",
-        "mail sorting center", "bank branch", "exchange hall", "community center", "youth center", "cultural center",
-        "art gallery", "science center", "lecture hall building", "aquarium building"
+        "mail sorting center", "bank branch", "exchange hall", "community center", "youth center",
+        "cultural center", "art gallery", "science center", "lecture hall building", "aquarium building",
+        "地铁站入口亭", "自行车停车楼", "公共厕所亭", "metro entrance pavilion", "cycle parking building",
+        "public toilet pavilion"
       ]
     },
     {
@@ -139,29 +160,49 @@
       "zh": "宗教与历史建筑",
       "en": "Religious and historic",
       "aliases": ["建筑/宗教与历史"],
-      "terms": ["陵墓", "凯旋门", "纪念柱", "纪念塔", "纪念墙", "石棺", "青铜鼎", "纪念碑", "祭坛", "古墓", "mausoleum", "cenotaph", "obelisk", "triumphal"],
-      "phrases": ["triumphal arch", "memorial column", "memorial tower"]
+      "terms": [
+        "陵墓", "凯旋门", "纪念柱", "纪念塔", "纪念墙", "石棺", "青铜鼎", "纪念碑", "祭坛", "古墓", "mausoleum", "cenotaph", "obelisk",
+        "triumphal"
+      ],
+      "phrases": ["triumphal arch", "memorial column", "memorial tower", "洋葱顶教堂", "onion dome church", "庞贝石板街过街段"]
     },
     {
       "id": "architecture/components",
       "zh": "建筑构件",
       "en": "Building components",
-      "aliases": ["建筑/建筑构件"],
+      "aliases": ["建筑/建筑构件", "建筑/门窗构件", "建筑/楼梯与通行构件", "建筑/墙面与围护构件"],
       "terms": [
-        "幕墙", "墙板", "墙段", "外墙", "拱顶", "过梁", "券顶石", "扶壁", "壁柱", "附墙柱", "男像柱", "女像柱",
-        "坡道", "坡桥", "螺旋梯", "楼梯", "扶梯", "人行道", "升降平台", "烟囱", "排水斗", "通风旋转球", "检修口",
-        "幕门", "车库门", "防洪门", "花饰大门", "栏杆", "护栏", "雨棚", "采光顶", "天窗",
-        "facade", "cladding", "rainscreen", "lintel", "buttress", "pilaster", "escalator", "staircase", "balustrade", "chimney"
+        "幕墙", "墙板", "墙段", "外墙", "拱顶", "过梁", "券顶石", "扶壁", "壁柱", "附墙柱", "男像柱", "女像柱", "坡道", "坡桥", "螺旋梯", "楼梯",
+        "扶梯", "人行道", "升降平台", "烟囱", "排水斗", "通风旋转球", "检修口", "幕门", "车库门", "防洪门", "花饰大门", "栏杆", "护栏", "雨棚", "采光顶",
+        "天窗", "facade", "cladding", "rainscreen", "lintel", "buttress", "pilaster", "escalator", "staircase",
+        "balustrade", "chimney", "卷帘门", "栅栏门", "步行门", "牧场门", "转闸", "闸机", "摆闸", "翼闸", "密封门", "展陈圆门", "逃生门",
+        "门中门", "门斗", "拼板门", "百叶门", "窗", "window", "shutter", "jalousie", "porthole", "transom", "turnstile",
+        "踏步梯", "陡梯", "直梯", "折叠梯", "折梯", "石阶", "电梯井", "货梯", "升降舞台", "扶手", "挡水条", "地砖", "多立克柱", "爱奥尼柱", "科林斯柱",
+        "塔司干柱", "混合柱", "束柱", "螺旋柱", "纸莎草柱", "柱头", "木瓜柱", "屋架", "桁架", "拱架", "刚架", "斗栱", "雀替", "托座", "榫头",
+        "燕尾榫", "端板节点", "石础", "支座", "结构缝", "楼板", "双T板", "钢承板", "挡墙", "墙角", "遮阳", "压顶石", "勒脚石", "后殿壳", "山花",
+        "山墙", "女儿墙", "栏板", "滴水线", "truss", "dougong", "corbel", "plinth", "gabion", "gable", "apse",
+        "handrail"
       ],
-      "phrases": ["spiral staircase", "curtain wall", "garage door", "flood gate", "net vault", "楼梯升降椅", "升降椅"]
+      "phrases": [
+        "spiral staircase", "curtain wall", "garage door", "flood gate", "net vault", "楼梯升降椅", "升降椅", "烟囱冠帽",
+        "烟囱风帽", "竹编墙板", "外墙攀援植物网架", "攀援植物网架", "woven bamboo wall panel", "climbing plant trellis",
+        "roller shutter door", "wicket gate", "wooden wicket gate", "bulkhead door", "lift shaft",
+        "goods lift gate", "stage lift platform", "king post", "portal frame", "expansion joint cover",
+        "hollow-core slab", "double-tee slab", "profiled steel deck", "coping stone", "drip moulding", "窗台花箱",
+        "石雕窗花格", "玻璃砖窗墙块", "玫瑰花窗", "rose window", "莲花柱头柱", "lotus capital column", "纸莎草柱", "papyrus column",
+        "锤梁屋架", "hammerbeam truss"
+      ]
     },
     {
       "id": "architecture/roof-parts",
       "zh": "屋顶构件",
       "en": "Roof components",
       "aliases": ["建筑/屋顶构件"],
-      "terms": ["roof", "屋顶", "屋盖", "檐", "屋脊"],
-      "phrases": []
+      "terms": ["roof", "屋顶", "屋盖", "檐", "屋脊", "穹顶", "薄壳", "dome"],
+      "phrases": [
+        "锯齿形工业屋顶", "折板屋盖", "sawtooth roof", "folded plate roof", "pendentive dome", "squinch dome",
+        "corbelled dome", "hyperbolic paraboloid shell"
+      ]
     },
     {
       "id": "clothing",
@@ -169,14 +210,20 @@
       "en": "Clothing and accessories",
       "aliases": ["服饰", "服饰/配件", "clothing"],
       "terms": [
-        "shirt", "jacket", "coat", "dress", "skirt", "trousers", "belt", "scarf", "sunglasses", "eyeglasses", "手套",
-        "衬衫", "外套", "围巾", "眼镜", "blazer", "tailcoat", "waistcoat", "gown", "robe", "yukata", "qipao", "kilt", "sari",
-        "kaftan", "thobe", "tutu", "shorts", "swimsuit", "wetsuit", "vest", "apron", "shawl", "gaiter", "necktie",
-        "cummerbund", "suspenders", "cufflinks", "brooch", "headband", "sweatband", "turban", "燕尾服", "马甲", "手术服",
-        "学位袍", "法官袍", "浴衣", "旗袍", "中山装", "长袍", "礼服", "短裤", "泳衣", "潜水服", "滑雪服", "背心", "围裙", "披肩", "围脖", "领带", "领结",
-        "腰封", "背带", "袖扣", "胸针", "发带", "汗带", "头巾", "绑腿"
+        "shirt", "jacket", "coat", "dress", "skirt", "trousers", "belt", "scarf", "sunglasses", "eyeglasses",
+        "手套", "衬衫", "外套", "围巾", "眼镜", "blazer", "tailcoat", "waistcoat", "gown", "robe", "yukata", "qipao",
+        "kilt", "sari", "kaftan", "thobe", "tutu", "shorts", "swimsuit", "wetsuit", "vest", "apron", "shawl",
+        "gaiter", "necktie", "cummerbund", "suspenders", "cufflinks", "brooch", "headband", "sweatband",
+        "turban", "燕尾服", "马甲", "手术服", "学位袍", "法官袍", "浴衣", "旗袍", "中山装", "长袍", "礼服", "短裤", "泳衣", "潜水服", "滑雪服",
+        "背心", "围裙", "披肩", "围脖", "领带", "领结", "腰封", "背带", "袖扣", "胸针", "发带", "汗带", "头巾", "绑腿", "毛衣", "夹克", "大衣",
+        "斗篷", "雨衣", "连体服", "和服", "连体裤", "束脚裤", "马裤", "泳裤", "护目镜", "滑雪镜", "游泳镜", "潜水面镜", "cardigan", "sweater",
+        "overcoat", "cape", "raincoat", "coveralls", "kimono", "jumpsuit", "joggers", "jodhpurs", "goggles"
       ],
-      "phrases": ["scrub suit", "zhongshan suit", "monk habit", "ski suit", "bow tie", "collar pin", "tie clip"]
+      "phrases": [
+        "scrub suit", "zhongshan suit", "monk habit", "ski suit", "bow tie", "collar pin", "tie clip",
+        "机车皮夹克", "biker jacket", "swim trunks", "diving mask", "safety goggles", "ski goggles",
+        "swimming goggles"
+      ]
     },
     {
       "id": "clothing/headwear",
@@ -184,8 +231,8 @@
       "en": "Headwear",
       "aliases": ["服饰/帽饰"],
       "terms": [
-        "hat", "beret", "fedora", "beanie", "sunhat", "棒球帽", "贝雷帽", "礼帽", "帽", "headdress", "balaclava", "mortarboard",
-        "toque"
+        "hat", "beret", "fedora", "beanie", "sunhat", "棒球帽", "贝雷帽", "礼帽", "帽", "headdress", "balaclava",
+        "mortarboard", "toque"
       ],
       "phrases": ["baseball cap", "bucket hat", "sun visor", "spa headband", "academic hood", "sunhat"]
     },
@@ -195,7 +242,7 @@
       "en": "Footwear",
       "aliases": ["服饰/鞋靴"],
       "terms": ["shoe", "boot", "sneaker", "slipper", "sandal", "鞋", "靴", "geta", "木屐", "人字拖", "脚蹼"],
-      "phrases": ["flip flop", "diving fin"]
+      "phrases": ["flip flop", "diving fin", "沙滩洞洞鞋", "foam clog"]
     },
     {
       "id": "tools",
@@ -203,24 +250,31 @@
       "en": "Tools and equipment",
       "aliases": ["工具", "设备", "tools", "equipment"],
       "terms": [
-        "hammer", "screwdriver", "wrench", "pliers", "drill", "camera", "microphone", "headphones", "锤", "扳手", "螺丝刀",
-        "相机", "麦克风"
+        "hammer", "screwdriver", "wrench", "pliers", "drill", "camera", "microphone", "headphones", "锤", "扳手",
+        "螺丝刀", "相机", "麦克风", "放大阅读镜", "magnifier"
       ],
-      "phrases": ["bench vise"]
+      "phrases": ["bench vise", "hand magnifier", "放大镜头戴架", "headband magnifier"]
     },
     {
       "id": "transport",
       "zh": "交通工具",
       "en": "Vehicles",
-      "aliases": ["交通", "vehicles"],
+      "aliases": ["交通", "vehicles", "交通/公路客货车辆"],
       "terms": [
-        "bicycle", "motorcycle", "truck", "car", "bus", "airplane", "helicopter", "boat", "locomotive", "train", "tram",
-        "glider", "airship", "submarine", "yacht", "sailboat", "forklift", "trailer", "semitrailer", "tanker", "sweeper",
-        "汽车", "卡车", "自行车", "摩托车", "飞机", "轮船", "货车", "拖车", "挂车", "牵引车", "清扫车", "搅拌车", "罐车",
-        "垃圾车", "翻斗车", "搬运车", "作业车", "推车", "叉车", "机车", "列车", "地铁", "滑翔机", "飞艇", "帆船", "游艇", "潜艇",
-        "运输车", "自卸车"
+        "bicycle", "motorcycle", "truck", "car", "bus", "airplane", "helicopter", "boat", "locomotive",
+        "train", "tram", "glider", "airship", "submarine", "yacht", "sailboat", "forklift", "trailer",
+        "semitrailer", "tanker", "sweeper", "汽车", "卡车", "自行车", "摩托车", "飞机", "轮船", "货车", "拖车", "挂车", "牵引车",
+        "清扫车", "搅拌车", "罐车", "垃圾车", "翻斗车", "搬运车", "作业车", "推车", "叉车", "机车", "列车", "地铁", "滑翔机", "飞艇", "帆船", "游艇",
+        "潜艇", "运输车", "自卸车", "客车", "电车", "压缩车", "收集车", "洒水车", "吸污车", "除雪车", "平台车", "救护车", "图书车", "餐车", "房车",
+        "传送带车", "除冰车", "轿车", "旅行车", "跑车", "越野车", "四轮车", "独轮车", "滑板车", "三轮车", "平衡车", "电动车", "棚车", "敞车", "漏斗车",
+        "平车", "打磨车", "捣固车", "检测车", "缆车", "索道", "独木舟", "皮划艇", "橡皮艇", "充气艇", "拖轮", "双体船", "货轮", "散货船", "油轮",
+        "挖泥船", "起重船", "驳船", "破冰船", "拖网船", "救生艇", "客机", "直升机", "无人机", "热气球", "trolleybus", "coach"
       ],
-      "phrases": ["car transporter", "dump truck", "concrete mixer", "road tanker", "refrigerated truck"]
+      "phrases": [
+        "car transporter", "dump truck", "concrete mixer", "road tanker", "refrigerated truck", "校车",
+        "school bus", "机场摆渡车", "airport apron bus", "sleeper coach", "消防登高平台车", "栏板货车", "dropside truck",
+        "沙滩越野车", "吊椅索道座椅"
+      ]
     },
     {
       "id": "nature",
@@ -234,39 +288,70 @@
       "id": "nature/plants",
       "zh": "植物与菌类",
       "en": "Plants and fungi",
-      "aliases": ["Environment/Plants", "自然/植物"],
+      "aliases": ["Environment/Plants", "自然/植物", "植物/阔叶树", "植物/针叶树", "植物/棕榈及大型叶丛"],
       "terms": [
-        "pine", "fern", "bamboo", "cactus", "orchid", "lotus", "lily", "tulip", "peony", "sunflower", "daisy", "lithops",
-        "mushroom", "fungus", "lingzhi", "moss", "palm", "maple", "willow", "cypress", "bonsai",
-        "植物", "牡丹", "郁金香", "百合", "水仙", "向日葵", "雏菊", "马蹄莲", "红掌", "黑松", "松树", "柏树", "冷杉", "水杉",
-        "枫树", "柳树", "竹子", "棕榈", "仙人掌", "生石花", "蜘蛛抱蛋", "灵芝", "蘑菇", "香菇", "木耳", "蕨类", "苔藓", "兰花", "荷花", "梅花"
+        "pine", "fern", "bamboo", "cactus", "orchid", "lotus", "lily", "tulip", "peony", "sunflower", "daisy",
+        "lithops", "mushroom", "fungus", "lingzhi", "moss", "palm", "maple", "willow", "cypress", "bonsai",
+        "植物", "牡丹", "郁金香", "百合", "水仙", "向日葵", "雏菊", "马蹄莲", "红掌", "黑松", "松树", "柏树", "冷杉", "水杉", "枫树", "柳树",
+        "竹子", "棕榈", "仙人掌", "生石花", "蜘蛛抱蛋", "灵芝", "蘑菇", "香菇", "木耳", "蕨类", "苔藓", "兰花", "荷花", "梅花", "山毛榉", "梧桐",
+        "云杉", "雪松", "落叶松", "巨杉", "红杉", "银杉", "南洋杉", "贝壳杉", "柳杉", "旅人蕉", "鹤望兰", "酒瓶椰", "苏铁", "丝兰", "金琥", "巨人柱",
+        "星兜", "乌羽玉", "量天尺", "蟹爪兰", "石莲花", "佛珠", "玉露", "芦荟", "龙舌兰", "虎尾兰", "熊童子", "龟甲龙", "玫瑰", "鸢尾", "罂粟",
+        "风铃草", "毛地黄", "金鱼草", "耧斗菜", "帝王花", "天堂鸟花", "肾蕨", "鸟巢蕨", "木贼", "纸莎草", "芦苇", "香蒲", "蒲苇", "狼尾草", "竹叶草",
+        "龟背竹", "海芋", "旱伞草", "铜钱草", "常春藤", "爬山虎", "紫藤", "牵牛花", "葫芦藤", "丝瓜藤", "苦瓜藤", "豌豆藤", "扁豆藤", "西番莲", "猕猴桃",
+        "啤酒花藤", "胡椒藤", "香草兰藤", "绿萝", "球兰", "金银花藤", "牛肝菌", "羊肚菌", "鸡油菌", "杏鲍菇", "金针菇", "松茸", "鬼笔", "马勃", "地星",
+        "云芝", "猴头菇", "鹿角菌", "larch", "sequoia", "redwood", "cathaya", "cedar", "cycad", "yucca", "haworthia",
+        "monstera", "pothos", "hoya", "wisteria", "ivy", "bolete", "morel", "chanterelle", "enoki",
+        "matsutake", "stinkhorn", "earthstar", "calocera"
       ],
-      "phrases": []
+      "phrases": [
+        "猴面包树", "面包树", "仙人掌掌片", "prickly pear pads", "杯菌", "brown cup fungus", "string of pearls",
+        "snake plant", "bears paw", "elephants foot plant", "common reed", "pampas grass", "fountain grass",
+        "elephant ear", "shield pennywort", "bottle gourd vine", "angled loofah", "bitter gourd vine",
+        "hyacinth bean", "kiwifruit vine", "hop vine", "vanilla vine", "honeysuckle vine", "king oyster",
+        "turkey tail", "番木瓜树"
+      ]
     },
     {
       "id": "nature/animals",
       "zh": "动物与生物",
       "en": "Animals and wildlife",
-      "aliases": ["自然/动物"],
+      "aliases": ["自然/动物", "动物/小型哺乳类", "动物/昆虫节肢"],
       "terms": [
-        "crocodile", "alligator", "turtle", "tortoise", "scorpion", "spider", "tarantula", "lobster", "crab", "beetle",
-        "mantis", "ladybug", "flamingo", "swan", "crow", "raven", "meerkat", "platypus", "pangolin", "beaver", "ray", "shark",
-        "狐獴", "鸭嘴兽", "穿山甲", "栗鼠", "海狸", "天鹅", "火烈鸟", "乌鸦", "渡鸦", "雨燕", "咸水鳄", "短吻鳄", "鳄鱼",
-        "棱皮龟", "海龟", "乌龟", "电鳐", "鲨鱼", "鲸鱼", "海豚", "蜘蛛蟹", "螃蟹", "龙虾", "捕鸟蛛", "蜘蛛", "蝎子",
-        "独角仙", "大兜虫", "瓢虫", "天牛", "象鼻虫", "螳螂", "竹节虫", "蝴蝶", "蜻蜓", "蚂蚁", "蜜蜂", "企鹅", "猫头鹰", "鹦鹉", "海鸥"
+        "crocodile", "alligator", "turtle", "tortoise", "scorpion", "spider", "tarantula", "lobster", "crab",
+        "beetle", "mantis", "ladybug", "flamingo", "swan", "crow", "raven", "meerkat", "platypus", "pangolin",
+        "beaver", "ray", "shark", "狐獴", "鸭嘴兽", "穿山甲", "栗鼠", "海狸", "天鹅", "火烈鸟", "乌鸦", "渡鸦", "雨燕", "咸水鳄", "短吻鳄",
+        "鳄鱼", "棱皮龟", "海龟", "乌龟", "电鳐", "鲨鱼", "鲸鱼", "海豚", "蜘蛛蟹", "螃蟹", "龙虾", "捕鸟蛛", "蜘蛛", "蝎子", "独角仙", "大兜虫",
+        "瓢虫", "天牛", "象鼻虫", "螳螂", "竹节虫", "蝴蝶", "蜻蜓", "蚂蚁", "蜜蜂", "企鹅", "猫头鹰", "鹦鹉", "海鸥", "非洲象", "长颈鹿", "犀牛",
+        "野牛", "水牛", "大象", "白鹭", "丹顶鹤", "朱鹮", "黑鹳", "军舰鸟", "燕鸥", "鸵鸟", "火鸡", "啄木鸟", "金雕", "雕鸮", "杓鹬", "蝾螈",
+        "剑鱼", "旗鱼", "河豚", "刺豚", "狮子鱼", "海马", "海龙", "鳗鱼", "鲶鱼", "鲟鱼", "比目鱼", "飞鱼", "章鱼", "乌贼", "鱿鱼", "水母",
+        "海蜇", "海葵", "海笔", "珊瑚", "海星", "蛇尾", "海胆", "沙钱", "海参", "海蛞蝓", "石鳖", "对虾", "帝王蟹", "招潮蟹", "椰子蟹", "寄居蟹",
+        "马蹄蟹", "鼠妇", "藤壶", "贻贝", "牡蛎", "扇贝", "蛤蜊", "蛏子", "鲍鱼壳", "海螺", "锹甲", "叶䗛", "蝗虫", "蟋蟀", "蝼蛄", "豆娘",
+        "黄蜂", "elephant", "rhinoceros", "bison", "woodpecker", "owl"
       ],
-      "phrases": ["spider crab", "saltwater crocodile"]
+      "phrases": ["spider crab", "saltwater crocodile", "鹅", "鳖", "桌形珊瑚"]
     },
     {
       "id": "nature/rocks",
       "zh": "岩石与地貌",
       "en": "Rocks and terrain",
-      "aliases": ["Environment/Rocks", "自然/岩石"],
+      "aliases": ["Environment/Rocks", "自然/岩石", "自然/岩石地貌"],
       "terms": [
-        "rock", "boulder", "cairn", "sandstone", "iceberg", "glacier", "dune", "yardang", "cavern", "volcano", "cliff", "reef",
-        "岩石", "石堆", "沙丘", "雅丹", "盐壳", "泥地", "碎石坡", "石海", "砂岩", "波浪岩", "冰山", "冰川", "熔岩", "溶洞", "钟乳石", "峭壁", "礁石", "蚁丘"
+        "rock", "boulder", "cairn", "sandstone", "iceberg", "glacier", "dune", "yardang", "cavern", "volcano",
+        "cliff", "reef", "岩石", "石堆", "沙丘", "雅丹", "盐壳", "泥地", "碎石坡", "石海", "砂岩", "波浪岩", "冰山", "冰川", "熔岩", "溶洞",
+        "钟乳石", "峭壁", "礁石", "蚁丘", "玄武岩", "海蚀拱门", "孤峰残丘", "尖塔群峰", "页岩", "黑曜石", "石笋", "石柱", "石幔", "洞穴珍珠", "钙华池",
+        "晶洞", "晶簇", "晶体", "犬牙晶", "沙漠玫瑰", "晶柱", "孔雀石", "化石", "瀑布", "泉眼", "间歇泉", "温泉池", "曲流", "牛轭湖", "三角洲",
+        "辫状河", "冲积扇", "海浪", "潮池", "浮冰", "冰钟乳", "冰洞", "冰瀑", "沙纹", "河滩", "沙滩", "沼泽草墩", "泥炭丘", "地鼠丘", "鸟巢", "蜂巢",
+        "basalt", "butte", "hoodoos", "shale", "obsidian", "stalagmite", "travertine", "geode", "quartz",
+        "pyrite", "fluorite", "halite", "calcite", "selenite", "malachite", "trilobite", "waterfall",
+        "cascade", "geyser", "meander", "oxbow", "alluvial", "icicle", "molehill", "honeycomb"
       ],
-      "phrases": ["lava tube", "wave sandstone"]
+      "phrases": [
+        "lava tube", "wave sandstone", "sea arch", "volcanic crater", "volcanic cone", "cave column",
+        "cave curtain", "cave pearls", "desert rose", "hot spring pool", "river delta", "braided river",
+        "breaking wave", "tide pool", "ice floe", "ice cave", "frozen waterfall", "sand ripples",
+        "pebble bank", "coral sand beach", "marsh tussock", "peat hummock", "bird nest", "paper wasp nest",
+        "紫水晶洞", "amethyst cathedral"
+      ]
     },
     {
       "id": "food",
@@ -282,22 +367,38 @@
       "en": "Produce",
       "aliases": ["食品/果蔬"],
       "terms": [
-        "apple", "orange", "pear", "peach", "grape", "banana", "lemon", "melon", "carrot", "radish", "potato", "onion", "garlic", "tomato", "corn",
-        "萝卜", "红菜头", "芜菁", "防风根", "土豆", "红薯", "芋头", "莲藕", "苹果", "橙子", "橘子", "香蕉", "葡萄", "西瓜", "草莓", "樱桃", "菠萝", "柠檬",
-        "辣椒", "茄子", "黄瓜", "南瓜", "玉米", "松子", "核桃", "杏仁", "板栗", "花生"
+        "apple", "orange", "pear", "peach", "grape", "banana", "lemon", "melon", "carrot", "radish", "potato",
+        "onion", "garlic", "tomato", "corn", "萝卜", "红菜头", "芜菁", "防风根", "土豆", "红薯", "芋头", "莲藕", "苹果", "橙子",
+        "橘子", "香蕉", "葡萄", "西瓜", "草莓", "樱桃", "菠萝", "柠檬", "辣椒", "茄子", "黄瓜", "南瓜", "玉米", "松子", "核桃", "杏仁", "板栗",
+        "花生", "柚子", "杏子", "李子", "芒果", "牛油果", "木瓜", "火龙果", "番石榴", "无花果", "杨桃", "苤蓝", "小白菜", "莴笋", "水芹", "莲子",
+        "辣木荚", "pomelo", "apricot", "avocado", "kohlrabi", "ginger"
       ],
-      "phrases": ["pine nut", "sweet potato"]
+      "phrases": ["pine nut", "sweet potato", "莲藕", "lotus root", "姜", "star fruit", "moringa pod"]
     },
     {
       "id": "food/bakery-meals",
       "zh": "烘焙与餐食",
       "en": "Bakery and meals",
-      "aliases": ["食品/烘焙与餐食"],
+      "aliases": ["食品/烘焙与餐食", "食品/特色甜食"],
       "terms": [
-        "cupcake", "muffin", "macaron", "cookie", "waffle", "crepe", "pancake", "bagel", "doughnut", "donut", "croissant", "bread", "pizza", "pasta", "sushi", "burger",
-        "蛋糕", "玛芬", "马卡龙", "曲奇", "华夫饼", "鸡蛋仔", "可丽饼", "煎饼", "贝果", "甜甜圈", "宽面", "意面", "拉面", "面包", "吐司", "可颂", "披萨", "汉堡", "三明治", "寿司", "饺子", "奶酪", "冰淇淋"
+        "cupcake", "muffin", "macaron", "cookie", "waffle", "crepe", "pancake", "bagel", "doughnut", "donut",
+        "croissant", "bread", "pizza", "pasta", "sushi", "burger", "蛋糕", "玛芬", "马卡龙", "曲奇", "华夫饼", "鸡蛋仔",
+        "可丽饼", "煎饼", "贝果", "甜甜圈", "宽面", "意面", "拉面", "面包", "吐司", "可颂", "披萨", "汉堡", "三明治", "寿司", "饺子", "奶酪",
+        "冰淇淋", "法棍", "卷饼", "恰巴塔", "佛卡夏", "布里欧修", "帕内托尼", "松饼", "司康", "泡芙", "风车酥", "蛋挞", "小笼包", "烧卖", "锅贴",
+        "馄饨", "云吞面", "馒头", "花卷", "叉烧包", "生煎包", "粽子", "饭团", "年糕", "汤圆", "驴打滚", "意大利饺", "意大利细面", "千层面", "通心粉",
+        "斜管面", "螺旋面", "贝壳面", "猫耳朵面", "咖喱角", "纳安", "飞饼", "皮塔饼", "夹饼", "热狗", "馅饼", "咸派", "牧羊人派", "肉馅卷", "牛排",
+        "苏格兰蛋", "炸鱼薯条", "天妇罗", "章鱼烧", "大阪烧", "烤肉串", "沙威玛", "春卷", "瑞士卷", "布丁", "焦糖布蕾", "棒棒糖", "月饼", "蛋黄酥",
+        "凤梨酥", "老婆饼", "麻花", "油条", "糖葫芦", "绿豆糕", "羊羹", "大福", "鲷鱼烧", "团子串", "软糖", "巴克拉瓦", "卡诺里", "calzone",
+        "quiche", "wellington", "tempura", "takoyaki", "okonomiyaki", "kebab", "shawarma", "pudding",
+        "lollipop", "mooncake", "mahua", "youtiao", "tanghulu", "yokan", "daifuku", "taiyaki", "dango",
+        "baklava", "cannoli"
       ],
-      "phrases": ["strawberry doughnut"]
+      "phrases": [
+        "strawberry doughnut", "潜艇三明治", "submarine sandwich", "树桩蛋糕", "yule log cake", "熔岩蛋糕",
+        "molten chocolate cake", "shepherds pie", "sausage roll", "scotch egg", "fish and chips",
+        "spring roll", "swiss roll", "creme brulee", "egg yolk pastry", "pineapple cake", "sweetheart cake",
+        "mung bean cake", "turkish delight", "章鱼烧", "takoyaki", "糖葫芦", "tanghulu"
+      ]
     },
     {
       "id": "industrial",
@@ -311,13 +412,20 @@
       "id": "industrial/machinery",
       "zh": "工业机械",
       "en": "Industrial machinery",
-      "aliases": ["工业/机械"],
+      "aliases": ["工业/机械", "工业/土方与施工机械", "工业/流体与处理设备"],
       "terms": [
-        "lathe", "milling", "boring", "hoist", "crane", "mixer", "dryer", "screen", "filter", "crusher", "conveyor", "compressor", "generator", "boiler",
-        "加工中心", "电动葫芦", "起重机", "混合机", "滚筒筛", "振动筛", "压滤机", "干燥机",
-        "破碎机", "输送机", "反应釜", "压缩机", "发电机", "变压器", "锅炉", "折弯机", "剪板机"
+        "lathe", "milling", "boring", "hoist", "crane", "mixer", "dryer", "screen", "filter", "crusher",
+        "conveyor", "compressor", "generator", "boiler", "加工中心", "电动葫芦", "起重机", "混合机", "滚筒筛", "振动筛", "压滤机",
+        "干燥机", "破碎机", "输送机", "反应釜", "压缩机", "发电机", "变压器", "锅炉", "折弯机", "剪板机", "铲运机", "铺轨机", "挖掘机", "装载机",
+        "推土机", "平地机", "压路机", "振动夯", "冲击夯", "摊铺机", "铣刨机", "泵车", "混凝土泵", "喷涂机", "塔吊", "升降机", "钻机", "打桩机", "压桩机",
+        "掘进机", "车削中心", "滚齿机", "插齿机", "切割机", "成形机", "卷板机", "缩管机", "弯管机", "滚弯机", "压力机", "热压机", "提升机", "给料机",
+        "堆垛机", "悬臂吊", "葫芦", "拉紧器", "吊具", "起重器", "叉装车", "搬运机器人", "托盘车", "升降台", "登车桥", "离心泵", "轴流泵", "齿轮泵",
+        "螺杆泵", "隔膜泵", "蠕动泵", "排污泵", "计量泵", "水泵", "干燥器", "分离器", "洗涤塔", "换热器", "散热器", "冷却塔", "搅拌罐"
       ],
-      "phrases": ["filter press", "electric hoist", "vibrating screen", "镗床", "铣床", "钻床", "车床", "磨床", "刨床", "冲床"]
+      "phrases": [
+        "filter press", "electric hoist", "vibrating screen", "镗床", "铣床", "钻床", "车床", "磨床", "刨床", "冲床",
+        "汽车起重机", "蜘蛛起重机", "工业吸尘器"
+      ]
     },
     {
       "id": "industrial/lab",
@@ -325,8 +433,8 @@
       "en": "Lab instruments",
       "aliases": ["工业/实验仪器"],
       "terms": [
-        "centrifuge", "stirrer", "shaker", "microscope", "incubator", "oscilloscope", "spectrophotometer", "autoclave",
-        "离心机", "搅拌器", "培养箱", "显微镜", "光度计", "色谱仪", "示波器", "灭菌锅", "旋涡混合器"
+        "centrifuge", "stirrer", "shaker", "microscope", "incubator", "oscilloscope", "spectrophotometer",
+        "autoclave", "离心机", "搅拌器", "培养箱", "显微镜", "光度计", "色谱仪", "示波器", "灭菌锅", "旋涡混合器"
       ],
       "phrases": ["magnetic stirrer", "vortex mixer", "摇床"]
     },
@@ -334,17 +442,20 @@
       "id": "household/cleaning",
       "zh": "清洁与洗护",
       "en": "Cleaning and laundry",
-      "aliases": ["清洁与洗护"],
+      "aliases": ["清洁与洗护", "家居/清洁用品"],
       "terms": [
-        "vacuum", "mop", "squeegee", "duster", "broom", "dustpan", "washboard", "washer", "dehumidifier", "洗衣", "吸尘器",
-        "拖把", "除尘", "垃圾桶", "衣架", "除球器", "挂烫机", "除湿", "防尘罩", "鞋撑", "鞋刷", "鞋拔", "擦鞋", "刮泥垫"
+        "vacuum", "mop", "squeegee", "duster", "broom", "dustpan", "washboard", "washer", "dehumidifier",
+        "洗衣", "吸尘器", "拖把", "除尘", "垃圾桶", "衣架", "除球器", "挂烫机", "除湿", "防尘罩", "鞋撑", "鞋刷", "鞋拔", "擦鞋", "刮泥垫", "扫帚",
+        "脚踏桶", "堆肥桶", "垃圾袋架", "喷壶", "圆盘架", "caddy"
       ],
       "phrases": [
-        "straw brush", "window cleaner", "scrub brush", "bottle brush", "tumble dryer", "drying rack", "drying rail",
-        "trouser hanger", "tier hanger", "tie carousel", "ironing board", "steam iron", "garment steamer",
-        "lint roller", "fabric shaver", "recycling bin", "soap pump bottle", "refill pouch", "vacuum storage bag",
-        "garment cover", "shoe tree", "boot shaper", "shoe brush", "shoehorn", "shoe shine box", "boot scraper mat",
-        "carpet beater", "carpet sweeper", "moisture absorber", "shoe sanitizer cabinet", "desktop vacuum"
+        "straw brush", "window cleaner", "scrub brush", "bottle brush", "tumble dryer", "drying rack",
+        "drying rail", "trouser hanger", "tier hanger", "tie carousel", "ironing board", "steam iron",
+        "garment steamer", "lint roller", "fabric shaver", "recycling bin", "soap pump bottle",
+        "refill pouch", "vacuum storage bag", "garment cover", "shoe tree", "boot shaper", "shoe brush",
+        "shoehorn", "shoe shine box", "boot scraper mat", "carpet beater", "carpet sweeper",
+        "moisture absorber", "shoe sanitizer cabinet", "desktop vacuum", "棕榈扫帚", "palm broom", "pedal bin",
+        "compost caddy", "spray bottle", "sock drying hanger", "夹袜圆盘架", "玻璃刮水器", "window squeegee"
       ]
     },
     {
@@ -353,13 +464,17 @@
       "en": "Bathroom",
       "aliases": ["卫浴用品"],
       "terms": [
-        "bathtub", "ofuro", "shower", "faucet", "basin", "toilet", "bidet", "urinal", "浴缸", "浴桶", "淋浴", "花洒", "洗手",
-        "便器", "净身盆", "浴室", "毛巾架", "纸巾卷架", "牙刷", "冲牙器", "皂架"
+        "bathtub", "ofuro", "shower", "faucet", "basin", "toilet", "bidet", "urinal", "浴缸", "浴桶", "淋浴", "花洒",
+        "洗手", "便器", "净身盆", "浴室", "毛巾架", "纸巾卷架", "牙刷", "冲牙器", "皂架", "浴垫", "浴勺", "地漏", "皂网袋", "浴球", "浴刷", "搓澡带",
+        "浴帽", "香皂碟", "皂液机", "pouf", "scrubber"
       ],
       "phrases": [
-        "bath mixer tap", "vessel sink", "double vanity", "scrub sink", "towel ladder", "towel rail", "towel ring",
-        "spare roll stand", "toothbrush cup holder", "toothbrush dock", "water flosser", "bath salt jar", "soap rack",
-        "vanity mirror", "shaving mirror", "medicine cabinet", "grab clamp", "shower stool", "toilet pan"
+        "bath mixer tap", "vessel sink", "double vanity", "scrub sink", "towel ladder", "towel rail",
+        "towel ring", "spare roll stand", "toothbrush cup holder", "toothbrush dock", "water flosser",
+        "bath salt jar", "soap rack", "vanity mirror", "shaving mirror", "medicine cabinet", "grab clamp",
+        "shower stool", "toilet pan", "淋浴隔屏", "步入式淋浴隔屏", "浴室拖鞋", "防滑浴垫", "shower screen", "shower cap",
+        "shower slippers", "bath mat", "bath dipper", "floor drain", "soap dish", "bath brush",
+        "sanitizer stand", "瀑布龙头", "waterfall faucet"
       ]
     },
     {
@@ -368,16 +483,16 @@
       "en": "Bags and carrying accessories",
       "aliases": ["箱包与携行用品"],
       "terms": [
-        "backpack", "briefcase", "suitcase", "pannier", "wallet", "purse", "背包", "公文包", "行李箱", "软袋", "拍包", "卡包", "钱包",
-        "钥匙包", "行李牌", "钥匙扣"
+        "backpack", "briefcase", "suitcase", "pannier", "wallet", "purse", "背包", "公文包", "行李箱", "软袋", "拍包",
+        "卡包", "钱包", "钥匙包", "行李牌", "钥匙扣"
       ],
       "phrases": [
         "messenger bag", "doctor bag", "duffel bag", "trekking pack", "sling bag", "waist pack", "clutch bag",
         "bucket bag", "saddle bag", "tote bag", "shopping bag", "picnic basket", "camera shoulder bag",
         "camera hard case", "instrument gig bag", "racket bag", "ski bag", "yoga mat bag", "diaper bag",
         "pet travel carrier", "backpack carrier", "shopping trolley bag", "makeup train case", "toiletry bag",
-        "pencil pouch", "spectacle case", "passport holder", "card wallet", "key case", "key fob", "luggage tag",
-        "luggage strap", "suitcase cover", "bicycle pannier"
+        "pencil pouch", "spectacle case", "passport holder", "card wallet", "key case", "key fob",
+        "luggage tag", "luggage strap", "suitcase cover", "bicycle pannier"
       ]
     },
     {
@@ -394,16 +509,17 @@
       "en": "Personal care",
       "aliases": ["个人护理"],
       "terms": [
-        "shaver", "razor", "comb", "lipstick", "mascara", "puff", "perfume", "manicure", "吹风机", "直发夹", "卷发棒", "波浪夹",
-        "理发器", "剃须", "发梳", "发卷", "发夹", "发簪", "发圈", "口红", "粉饼", "眼影", "睫毛", "化妆刷", "粉扑", "美妆蛋", "香水", "指甲", "修甲", "面霜",
-        "精华", "面膜", "刮痧", "按摩", "热水袋", "冰敷袋"
+        "shaver", "razor", "comb", "lipstick", "mascara", "puff", "perfume", "manicure", "吹风机", "直发夹", "卷发棒",
+        "波浪夹", "理发器", "剃须", "发梳", "发卷", "发夹", "发簪", "发圈", "口红", "粉饼", "眼影", "睫毛", "化妆刷", "粉扑", "美妆蛋", "香水",
+        "指甲", "修甲", "面霜", "精华", "面膜", "刮痧", "按摩", "热水袋", "冰敷袋"
       ],
       "phrases": [
-        "hair dryer", "hair straightener", "curling iron", "barrel waver", "hair clipper", "hair brush", "hair roller",
-        "hair clip", "sectioning clip", "hair stick", "hair tie", "powder case", "eyeshadow palette", "eyelash curler",
-        "makeup brush", "fan brush", "powder puff", "makeup sponge", "nail clipper", "nail file", "nail polish",
-        "toe separator", "pumice stone", "cleanser bottle", "face cream", "serum dropper", "face mask", "gua sha",
-        "facial roller", "scalp massager", "massage gun", "foam roller", "foot roller", "hot water bottle", "ice bag"
+        "hair dryer", "hair straightener", "curling iron", "barrel waver", "hair clipper", "hair brush",
+        "hair roller", "hair clip", "sectioning clip", "hair stick", "hair tie", "powder case",
+        "eyeshadow palette", "eyelash curler", "makeup brush", "fan brush", "powder puff", "makeup sponge",
+        "nail clipper", "nail file", "nail polish", "toe separator", "pumice stone", "cleanser bottle",
+        "face cream", "serum dropper", "face mask", "gua sha", "facial roller", "scalp massager",
+        "massage gun", "foam roller", "foot roller", "hot water bottle", "ice bag"
       ]
     },
     {
@@ -412,12 +528,13 @@
       "en": "Healthcare and mobility aids",
       "aliases": ["医疗与辅助用品"],
       "terms": [
-        "thermometer", "stethoscope", "cane", "crutch", "rollator", "wheelchair", "体温计", "耳温枪", "额温计", "血压计", "听诊器",
-        "急救箱", "药片", "拐杖", "肘拐", "腋拐", "助行车"
+        "thermometer", "stethoscope", "cane", "crutch", "rollator", "wheelchair", "体温计", "耳温枪", "额温计", "血压计",
+        "听诊器", "急救箱", "药片", "拐杖", "肘拐", "腋拐", "助行车", "助行架", "腰部靠垫", "颈椎枕", "助听器"
       ],
       "phrases": [
-        "blood pressure monitor", "first aid case", "pill organizer", "walking cane", "quad cane", "forearm crutch",
-        "underarm crutch", "manual wheelchair", "leg elevation wedge", "oxygen trolley"
+        "blood pressure monitor", "first aid case", "pill organizer", "walking cane", "quad cane",
+        "forearm crutch", "underarm crutch", "manual wheelchair", "leg elevation wedge", "oxygen trolley",
+        "walking frame", "lumbar cushion", "cervical pillow", "hearing aid"
       ]
     },
     {
@@ -427,11 +544,14 @@
       "aliases": ["住宅与居所"],
       "terms": [
         "house", "houses", "home", "dwelling", "chalet", "cabin", "cottage", "bungalow", "villa", "townhouse",
-        "apartment", "dormitory", "yaodong", "tulou", "住宅", "民居", "木屋", "窑洞", "土楼", "公寓", "宿舍楼", "别墅", "平房", "小屋"
+        "apartment", "dormitory", "yaodong", "tulou", "住宅", "民居", "木屋", "窑洞", "土楼", "公寓", "宿舍楼", "别墅", "平房",
+        "小屋", "茅草圆屋", "冰屋", "蒙古包", "锥帐", "帐篷", "露营帐", "町屋", "瓦屋", "四合院", "roundhouse", "igloo", "yurt",
+        "tipi", "machiya", "hanok", "siheyuan"
       ],
       "phrases": [
         "bedouin tent", "mountain refuge", "barn conversion", "housing court", "cabin unit", "roof house",
-        "pavilion house", "tree house", "bridge apartment"
+        "pavilion house", "tree house", "bridge apartment", "傣族竹楼", "微型拖挂住宅", "dai bamboo house",
+        "tiny house trailer", "ridge tent", "dome tent"
       ]
     },
     {
