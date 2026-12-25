@@ -11,7 +11,7 @@
       "id": "furniture",
       "zh": "家具",
       "en": "Furniture",
-      "aliases": ["家具", "furniture", "Props/Furniture"],
+      "aliases": ["家具", "furniture", "Props/Furniture", "家具/首批修订"],
       "terms": ["furniture"],
       "phrases": []
     },
@@ -170,7 +170,7 @@
       "id": "architecture/components",
       "zh": "建筑构件",
       "en": "Building components",
-      "aliases": ["建筑/建筑构件", "建筑/门窗构件", "建筑/楼梯与通行构件", "建筑/墙面与围护构件"],
+      "aliases": ["建筑/建筑构件", "建筑/门窗构件", "建筑/楼梯与通行构件", "建筑/墙面与围护构件", "建筑/柱梁与承重构件"],
       "terms": [
         "幕墙", "墙板", "墙段", "外墙", "拱顶", "过梁", "券顶石", "扶壁", "壁柱", "附墙柱", "男像柱", "女像柱", "坡道", "坡桥", "螺旋梯", "楼梯",
         "扶梯", "人行道", "升降平台", "烟囱", "排水斗", "通风旋转球", "检修口", "幕门", "车库门", "防洪门", "花饰大门", "栏杆", "护栏", "雨棚", "采光顶",
@@ -208,7 +208,7 @@
       "id": "clothing",
       "zh": "服饰与配件",
       "en": "Clothing and accessories",
-      "aliases": ["服饰", "服饰/配件", "clothing"],
+      "aliases": ["服饰", "服饰/配件", "clothing", "个人用品/服装", "个人用品/鞋包"],
       "terms": [
         "shirt", "jacket", "coat", "dress", "skirt", "trousers", "belt", "scarf", "sunglasses", "eyeglasses",
         "手套", "衬衫", "外套", "围巾", "眼镜", "blazer", "tailcoat", "waistcoat", "gown", "robe", "yukata", "qipao",
@@ -259,7 +259,7 @@
       "id": "transport",
       "zh": "交通工具",
       "en": "Vehicles",
-      "aliases": ["交通", "vehicles", "交通/公路客货车辆"],
+      "aliases": ["交通", "vehicles", "交通/公路客货车辆", "交通/船舶与航空", "交通/轨道及索道", "交通/轻型与人力车辆"],
       "terms": [
         "bicycle", "motorcycle", "truck", "car", "bus", "airplane", "helicopter", "boat", "locomotive",
         "train", "tram", "glider", "airship", "submarine", "yacht", "sailboat", "forklift", "trailer",
@@ -288,7 +288,10 @@
       "id": "nature/plants",
       "zh": "植物与菌类",
       "en": "Plants and fungi",
-      "aliases": ["Environment/Plants", "自然/植物", "植物/阔叶树", "植物/针叶树", "植物/棕榈及大型叶丛"],
+      "aliases": [
+        "Environment/Plants", "自然/植物", "植物/阔叶树", "植物/针叶树", "植物/棕榈及大型叶丛", "植物/多肉与仙人掌", "植物/花卉", "植物/草本蕨类",
+        "植物/藤本", "自然/真菌"
+      ],
       "terms": [
         "pine", "fern", "bamboo", "cactus", "orchid", "lotus", "lily", "tulip", "peony", "sunflower", "daisy",
         "lithops", "mushroom", "fungus", "lingzhi", "moss", "palm", "maple", "willow", "cypress", "bonsai",
@@ -315,7 +318,10 @@
       "id": "nature/animals",
       "zh": "动物与生物",
       "en": "Animals and wildlife",
-      "aliases": ["自然/动物", "动物/小型哺乳类", "动物/昆虫节肢"],
+      "aliases": [
+        "自然/动物", "动物/小型哺乳类", "动物/昆虫节肢", "动物/有蹄与大型哺乳类", "动物/海洋无脊椎", "动物/灵长与啮齿", "动物/爬行动物与两栖类", "动物/甲壳贝类",
+        "动物/鱼类", "动物/鸟类及小型翼兽", "动物/鸟类水鸟", "动物/鸟类陆鸟"
+      ],
       "terms": [
         "crocodile", "alligator", "turtle", "tortoise", "scorpion", "spider", "tarantula", "lobster", "crab",
         "beetle", "mantis", "ladybug", "flamingo", "swan", "crow", "raven", "meerkat", "platypus", "pangolin",
@@ -334,7 +340,7 @@
       "id": "nature/rocks",
       "zh": "岩石与地貌",
       "en": "Rocks and terrain",
-      "aliases": ["Environment/Rocks", "自然/岩石", "自然/岩石地貌"],
+      "aliases": ["Environment/Rocks", "自然/岩石", "自然/岩石地貌", "自然/水冰地貌", "自然/洞穴矿晶", "自然/陆地地表"],
       "terms": [
         "rock", "boulder", "cairn", "sandstone", "iceberg", "glacier", "dune", "yardang", "cavern", "volcano",
         "cliff", "reef", "岩石", "石堆", "沙丘", "雅丹", "盐壳", "泥地", "碎石坡", "石海", "砂岩", "波浪岩", "冰山", "冰川", "熔岩", "溶洞",
@@ -365,7 +371,7 @@
       "id": "food/produce",
       "zh": "果蔬与农产",
       "en": "Produce",
-      "aliases": ["食品/果蔬"],
+      "aliases": ["食品/果蔬", "食材/叶菜与花菜", "食材/根茎与瓜菜", "食材/籽荚坚果", "食材/肉质水果"],
       "terms": [
         "apple", "orange", "pear", "peach", "grape", "banana", "lemon", "melon", "carrot", "radish", "potato",
         "onion", "garlic", "tomato", "corn", "萝卜", "红菜头", "芜菁", "防风根", "土豆", "红薯", "芋头", "莲藕", "苹果", "橙子",
@@ -379,7 +385,7 @@
       "id": "food/bakery-meals",
       "zh": "烘焙与餐食",
       "en": "Bakery and meals",
-      "aliases": ["食品/烘焙与餐食", "食品/特色甜食"],
+      "aliases": ["食品/烘焙与餐食", "食品/特色甜食", "食品/意面与异国面点", "食品/甜点糖果", "食品/面包与烘焙", "食品/面点与米食", "食品/餐食组合"],
       "terms": [
         "cupcake", "muffin", "macaron", "cookie", "waffle", "crepe", "pancake", "bagel", "doughnut", "donut",
         "croissant", "bread", "pizza", "pasta", "sushi", "burger", "蛋糕", "玛芬", "马卡龙", "曲奇", "华夫饼", "鸡蛋仔",
@@ -412,7 +418,7 @@
       "id": "industrial/machinery",
       "zh": "工业机械",
       "en": "Industrial machinery",
-      "aliases": ["工业/机械", "工业/土方与施工机械", "工业/流体与处理设备"],
+      "aliases": ["工业/机械", "工业/土方与施工机械", "工业/流体与处理设备", "工业/机床", "工业/输送与仓储"],
       "terms": [
         "lathe", "milling", "boring", "hoist", "crane", "mixer", "dryer", "screen", "filter", "crusher",
         "conveyor", "compressor", "generator", "boiler", "加工中心", "电动葫芦", "起重机", "混合机", "滚筒筛", "振动筛", "压滤机",
@@ -431,7 +437,7 @@
       "id": "industrial/lab",
       "zh": "实验与检测仪器",
       "en": "Lab instruments",
-      "aliases": ["工业/实验仪器"],
+      "aliases": ["工业/实验仪器", "科学/观测与实验仪器"],
       "terms": [
         "centrifuge", "stirrer", "shaker", "microscope", "incubator", "oscilloscope", "spectrophotometer",
         "autoclave", "离心机", "搅拌器", "培养箱", "显微镜", "光度计", "色谱仪", "示波器", "灭菌锅", "旋涡混合器"
@@ -462,7 +468,7 @@
       "id": "household/bathroom",
       "zh": "卫浴用品",
       "en": "Bathroom",
-      "aliases": ["卫浴用品"],
+      "aliases": ["卫浴用品", "家居/浴室"],
       "terms": [
         "bathtub", "ofuro", "shower", "faucet", "basin", "toilet", "bidet", "urinal", "浴缸", "浴桶", "淋浴", "花洒",
         "洗手", "便器", "净身盆", "浴室", "毛巾架", "纸巾卷架", "牙刷", "冲牙器", "皂架", "浴垫", "浴勺", "地漏", "皂网袋", "浴球", "浴刷", "搓澡带",
@@ -541,7 +547,7 @@
       "id": "architecture/residential",
       "zh": "住宅与居所",
       "en": "Residential",
-      "aliases": ["住宅与居所"],
+      "aliases": ["住宅与居所", "建筑/住宅"],
       "terms": [
         "house", "houses", "home", "dwelling", "chalet", "cabin", "cottage", "bungalow", "villa", "townhouse",
         "apartment", "dormitory", "yaodong", "tulou", "住宅", "民居", "木屋", "窑洞", "土楼", "公寓", "宿舍楼", "别墅", "平房",
