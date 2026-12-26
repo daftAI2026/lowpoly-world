@@ -23,3 +23,11 @@ loader.load(publicGlbUrl, (gltf) => {
 ```
 
 请从该记录中设置 `publicGlbUrl`，切勿复制其他资产的 URL。跨域访问取决于 Dataset 的响应头和浏览器策略。画廊本身使用 `<model-viewer>`，并不对外暴露 Three.js 渲染 API。
+
+## 用内置 Agent Skill 自动检索与装配
+
+安装本仓库自带的消费端 Skill，让 AI 编程助手自动检索目录、下载经校验的 `.glb` 文件，并按 Three.js / React Three Fiber 接地与米制规范直接集成：
+
+```bash
+npx skills add daftAI2026/lowpoly-world
+```
